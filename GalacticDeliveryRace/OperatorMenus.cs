@@ -3,6 +3,7 @@ using GalacticDeliveryRace.DataAccessLayer.Entities;
 using GalacticDeliveryRace.DataAccessLayer.RepoInterfaces;
 using System;
 using System.Collections.Generic;
+using System.IO.Pipes;
 using System.Text;
 
 namespace GalacticDeliveryRace
@@ -93,18 +94,10 @@ namespace GalacticDeliveryRace
                         string name = GetStringFromUser();
                         Console.WriteLine("Driver Id?");
                         long id = GetLongFromUser();
-                        if (!_drivers.Add(new Driver(id, name)))
-                        {
-                            Console.ForegroundColor = ConsoleColor.Red;
-                            Console.WriteLine("Failed to add user, ID already exists");
-                            Console.ResetColor();
-                        }
+                        if (_drivers.Add(new Driver(id, name)))
+                            PrintResult($"Driver name {name}, id {id} Added sucessfully", ConsoleColor.Green);
                         else
-                        {
-                            Console.ForegroundColor = ConsoleColor.Green;
-                            Console.WriteLine($"Driver name {name}, id {id} Added sucessfully");
-                            Console.ResetColor();
-                        }
+                            PrintResult("Failed to add user, ID already exists", ConsoleColor.Red);
                         break;
                     case 2:
 
@@ -144,6 +137,13 @@ namespace GalacticDeliveryRace
             { 
                 Console.WriteLine($"Error occurd {ex.Message}\nReturning to Main Menu");
             }
+        }
+
+        private static void PrintResult(string text, ConsoleColor color)
+        {
+            Console.ForegroundColor = color;
+            Console.WriteLine(text);
+            Console.ResetColor();
         }
 
         private static string GetStringFromUser()
