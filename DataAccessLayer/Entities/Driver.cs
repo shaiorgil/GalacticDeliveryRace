@@ -6,10 +6,10 @@ namespace GalacticDeliveryRace.DataAccessLayer.Entities
 {
     public class Driver
     {
-        public Driver(string name, long _id)
+        public Driver(long id, string name)
         {
+            DriverId = id;
             Name = name;
-            DriverId = _id;
         }
 
         // assumption - ID shouldn't change

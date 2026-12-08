@@ -1,4 +1,5 @@
-﻿using GalacticDeliveryRace.DataAccessLayer.RepoInterfaces;
+﻿using GalacticDeliveryRace.DataAccessLayer.Entities;
+using GalacticDeliveryRace.DataAccessLayer.RepoInterfaces;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -28,7 +29,7 @@ namespace GalacticDeliveryRace
                 exitFlag = MainMenuOptions();
             }
         }
-        private static int MainMenuOptions()
+        private int MainMenuOptions()
         {
             while (true)
             {
@@ -39,13 +40,8 @@ namespace GalacticDeliveryRace
                 Console.WriteLine("(4) Print trip summary");
                 Console.WriteLine("(5) Quit");
 
-                int num;
-                var selectedOp = Console.ReadLine();
-                while (!int.TryParse(selectedOp, out num))
-                {
-                    Console.WriteLine("Please select a number from the options above");
-                    selectedOp = Console.ReadLine();
-                }
+                Console.WriteLine("Please select a number from the options above");
+                int num = GetSelectionForMenu();
 
                 switch (num)
                 {
@@ -71,7 +67,7 @@ namespace GalacticDeliveryRace
             }
         }
 
-        private static void EntityManagementMenu()
+        private void EntityManagementMenu()
         {
             Console.WriteLine("(1) Add a driver");
             Console.WriteLine("(2) Update a Drive");
@@ -84,50 +80,94 @@ namespace GalacticDeliveryRace
             Console.WriteLine("(9) Remove a route");
             Console.WriteLine("(0) Return to previous menu");
 
+            Console.WriteLine("Please select a number from the options above");
+            int num = GetSelectionForMenu();
+
+            try
+            {
+                switch (num)
+                {
+                    case 1:
+                        Console.WriteLine("Driver Name?");
+                        string name = GetStringFromUser();
+                        Console.WriteLine("Driver Id?");
+                        long id = GetLongFromUser();
+                        if (!_drivers.Add(new Driver(id, name)))
+                            Console.WriteLine("Failed to add user, ID already exists");
+                        break;
+                    case 2:
+
+                        break;
+                    case 3:
+
+                        break;
+                    case 4:
+
+                        break;
+                    case 5:
+
+                        break;
+                    case 6:
+
+                        break;
+                    case 7:
+
+                        break;
+                    case 8:
+
+                        break;
+                    case 9:
+
+                        break;
+                    case 0:
+                        return;
+                    default:
+                        Console.WriteLine($"{num} Is not a valid option");
+                        break;
+                }
+            }
+            catch (Exception ex) 
+            { 
+                Console.WriteLine($"Error occurd {ex.Message}\nReturning to Main Menu");
+            }
+        }
+
+        private static string GetStringFromUser()
+        {
+            string name = Console.ReadLine()!;
+            while (string.IsNullOrWhiteSpace(name))
+            {
+                Console.WriteLine("Invalid input, try again");
+                name = Console.ReadLine()!;
+            }
+
+            return name.Trim();
+        }
+
+        private static int GetSelectionForMenu()
+        {
             int num;
             var selectedOp = Console.ReadLine();
             while (!int.TryParse(selectedOp, out num))
             {
-                Console.WriteLine("Please select a number from the options above");
+                Console.WriteLine("Invalid input, try again");
                 selectedOp = Console.ReadLine();
             }
 
-            switch (num)
+            return num;
+        }
+
+        private static  long GetLongFromUser()
+        {
+            long num;
+            var selectedOp = Console.ReadLine();
+            while (!long.TryParse(selectedOp, out num))
             {
-                case 1:
-                    Console.WriteLine("Which operation?");
-
-                    break;
-                case 2:
-
-                    break;
-                case 3:
-
-                    break;
-                case 4:
-
-                    break;
-                case 5:
-
-                    break;
-                case 6:
-
-                    break;
-                case 7:
-
-                    break;
-                case 8:
-
-                    break;
-                case 9:
-
-                    break;
-                case 0:
-                    return;
-                default:
-                    Console.WriteLine($"{num} Is not a valid option");
-                    break;
+                Console.WriteLine("Invalid input, try again");
+                selectedOp = Console.ReadLine();
             }
+
+            return num;
         }
     }
 }
