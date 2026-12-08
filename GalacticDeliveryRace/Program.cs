@@ -1,0 +1,34 @@
+﻿using GalacticDeliveryRace.DataAccessLayer.InMemoryRepo;
+using GalacticDeliveryRace.DataAccessLayer.RepoInterfaces;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace GalacticDeliveryRace
+{
+    public class Program
+    {
+        public static void Main(string[] args)
+        {
+            Console.WriteLine("Hello, dear operator!");
+
+            try
+            {
+                var services = new ServiceCollection();
+
+                services.AddSingleton<InMemoryFleet>();
+                services.AddSingleton<IDriverRepo, DriverRepo>();
+                services.AddSingleton<IVehicleRepo, VehicleRepo>();
+                services.AddSingleton<IRouteRepo, RouteRepo>();
+                services.AddSingleton<ITripEventsRepo, TripEventsRepo>();
+                services.AddSingleton<OperatorMenus>();
+
+                var provider = services.BuildServiceProvider();
+                provider.GetRequiredService<OperatorMenus>().ExecuteMenu();
+            }
+
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Caught excption and exiting. Details: {ex.Message}");
+            }
+        }
+    }
+}
