@@ -1,4 +1,6 @@
-﻿using GalacticDeliveryRace.DataAccessLayer.InMemoryRepo;
+﻿using BusinessLogic.BusinessLogicInterfaces;
+using BusinessLogic.BusinessLogicServices;
+using GalacticDeliveryRace.DataAccessLayer.InMemoryRepo;
 using GalacticDeliveryRace.DataAccessLayer.RepoInterfaces;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -18,7 +20,11 @@ namespace GalacticDeliveryRace
                 services.AddSingleton<IDriverRepo, DriverRepo>();
                 services.AddSingleton<IVehicleRepo, VehicleRepo>();
                 services.AddSingleton<IRouteRepo, RouteRepo>();
-                services.AddSingleton<ITripEventsRepo, TripEventsRepo>();
+                services.AddSingleton<ITripEventRepo, TripEventRepo>();
+                services.AddSingleton<ITripEventService, TripEventService>();
+                services.AddSingleton<IRouteService, RouteService>();
+                services.AddSingleton<IVehicleService, VehicleService>();
+                services.AddSingleton<IDriverService, DriverService>();
                 services.AddSingleton<OperatorMenus>();
 
                 var provider = services.BuildServiceProvider();

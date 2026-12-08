@@ -1,4 +1,5 @@
-﻿using GalacticDeliveryRace.DataAccessLayer.Entities;
+﻿using BusinessLogic.BusinessLogicInterfaces;
+using GalacticDeliveryRace.DataAccessLayer.Entities;
 using GalacticDeliveryRace.DataAccessLayer.RepoInterfaces;
 using System;
 using System.Collections.Generic;
@@ -8,12 +9,12 @@ namespace GalacticDeliveryRace
 {
     public class OperatorMenus
     {
-        private readonly IDriverRepo _drivers;
-        private readonly IVehicleRepo _vehicles;
-        private readonly IRouteRepo _routes;
-        private readonly ITripEventsRepo _tripEvents;
+        private readonly IDriverService _drivers;
+        private readonly IVehicleService _vehicles;
+        private readonly IRouteService _routes;
+        private readonly ITripEventService _tripEvents;
 
-        public OperatorMenus(IDriverRepo drivers, IVehicleRepo vehicles, IRouteRepo routes, ITripEventsRepo tripEvents)
+        public OperatorMenus(IDriverService drivers, IVehicleService vehicles, IRouteService routes, ITripEventService tripEvents)
         {
             _drivers = drivers;
             _vehicles = vehicles;
@@ -93,7 +94,17 @@ namespace GalacticDeliveryRace
                         Console.WriteLine("Driver Id?");
                         long id = GetLongFromUser();
                         if (!_drivers.Add(new Driver(id, name)))
+                        {
+                            Console.ForegroundColor = ConsoleColor.Red;
                             Console.WriteLine("Failed to add user, ID already exists");
+                            Console.ResetColor();
+                        }
+                        else
+                        {
+                            Console.ForegroundColor = ConsoleColor.Green;
+                            Console.WriteLine($"Driver name {name}, id {id} Added sucessfully");
+                            Console.ResetColor();
+                        }
                         break;
                     case 2:
 
@@ -125,6 +136,9 @@ namespace GalacticDeliveryRace
                         Console.WriteLine($"{num} Is not a valid option");
                         break;
                 }
+                Console.WriteLine("\n\nHit Enter to proceed");
+                Console.ReadLine();
+                Console.Clear();
             }
             catch (Exception ex) 
             { 

@@ -4,7 +4,7 @@ using System.Text;
 
 namespace GalacticDeliveryRace.DataAccessLayer.RepoInterfaces
 {
-    public interface ITripEventsRepo
+    public interface ITripEventRepo
     {
     }
 }

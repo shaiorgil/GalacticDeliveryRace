@@ -5,11 +5,11 @@ using System.Text;
 
 namespace GalacticDeliveryRace.DataAccessLayer.InMemoryRepo
 {
-    public class TripEventsRepo : ITripEventsRepo
+    public class TripEventRepo : ITripEventRepo
     {
         private readonly InMemoryFleet _fleet;
 
-        public TripEventsRepo(InMemoryFleet fleet)
+        public TripEventRepo(InMemoryFleet fleet)
         {
             _fleet = fleet;
         }

@@ -22,7 +22,7 @@ namespace GalacticDeliveryRace.DataAccessLayer.InMemoryRepo
             }
             catch (Exception e)
             {
-                Console.WriteLine($"Error adding Driver {driver.Name}"); // this would be in a log file
+                Console.WriteLine($"Error adding Driver {driver.Name}. Details: {e.Message}"); // this would be in a log file
                 return false;
             }
 
