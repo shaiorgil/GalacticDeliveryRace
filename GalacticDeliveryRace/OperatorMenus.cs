@@ -36,8 +36,8 @@ namespace GalacticDeliveryRace
             while (true)
             {
                 Console.WriteLine("Type an operation number from the menu below:");
-                Console.WriteLine("(1) Manage drivers, vehicles and routes");
-                Console.WriteLine("(2) Manage vehicles and routes");
+                Console.WriteLine("(1) Manage drivers");
+                Console.WriteLine("(2) Manage vehicles");
                 Console.WriteLine("(3) Manage routes");
                 Console.WriteLine("(4) Create and Track deliveries");
                 Console.WriteLine("(5) Add an event to on-going delivery");
@@ -45,7 +45,7 @@ namespace GalacticDeliveryRace
                 Console.WriteLine("(7) Quit");
 
                 Console.WriteLine("Please select a number from the options above");
-                int num = GetSelectionForMenu();
+                int num = GetIntFromUser();
 
                 switch (num)
                 {
@@ -54,7 +54,7 @@ namespace GalacticDeliveryRace
                         DriverManagementMenu();
                         break;
                     case 2:
-                        // EntityManagementMenu();
+                        VehicleManagementMenu();
                         break;
                     case 3:
                         // EntityManagementMenu();
@@ -65,9 +65,73 @@ namespace GalacticDeliveryRace
                     case 5:
                         return -1;
                     default:
-                        Console.WriteLine($"{num} Is not a valid option");
                         break;
                 }
+            }
+        }
+
+        private void VehicleManagementMenu()
+        {
+
+            Console.WriteLine("(1) Add a vehicle");
+            Console.WriteLine("(2) Update a vehicle");
+            Console.WriteLine("(3) Remove a vehicle");
+            Console.WriteLine("(4) Add a route");
+            Console.WriteLine("(0) Return to previous menu");
+
+            Console.WriteLine("Please select a number from the options above");
+            int num = GetIntFromUser();
+
+            try
+            {
+                switch (num)
+                {
+                    case 1:
+                        Console.WriteLine("Vehicle type?");
+                        string name = GetStringFromUser();
+                        Console.WriteLine("Vehicle Id?");
+                        long id = GetLongFromUser();
+                        if (_drivers.Add(new Driver(id, name)))
+                            PrintResult($"Driver name {name}, id {id} added sucessfully", ConsoleColor.Green);
+                        else
+                            PrintResult("Failed to add driver, this id already exists", ConsoleColor.Red);
+                        break;
+                    case 2:
+                        //Console.WriteLine("Driver Id to update?");
+                        //id = GetLongFromUser();
+                        //Console.WriteLine("New driver Name?");
+                        //name = GetStringFromUser();
+                        //if (_drivers.Update(new Driver(id, name)))
+                        //    PrintResult($"Driver name {name}, id {id} updated sucessfully", ConsoleColor.Green);
+                        //else
+                        //    PrintResult($"Failed to update driver with id {id}. Make sure the driver had already been added, and validate id details", ConsoleColor.Red);
+                        break;
+                    case 3:
+                        //Console.WriteLine("Driver Id to delete?");
+                        //id = GetLongFromUser();
+                        //var driver = _drivers.Remove(id);
+                        //if (driver != null)
+                        //    PrintResult($"Driver name {driver.Name}, id {driver.DriverId} sucessfully removed", ConsoleColor.Green);
+                        //else
+                        //    PrintResult($"Failed to remove driver with id {id}, id doesn't exist. Make sure the driver had already been added, and validate id details", ConsoleColor.Red);
+                        break;
+                    case 4:
+                        //var drivers = _drivers.GetAllDrivers();
+                        //foreach (var d in drivers)
+                        //    Console.WriteLine($"Id: {d.Key}, Driver Name: {d.Value.Name} ");
+                        break;
+                    case 0:
+                        return;
+                    default:
+                        break;
+                }
+                Console.WriteLine("\n\nHit Enter for main menu");
+                Console.ReadLine();
+                Console.Clear();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error occurd {ex.Message}\nReturning to Main Menu");
             }
         }
 
@@ -77,16 +141,13 @@ namespace GalacticDeliveryRace
             Console.WriteLine("(2) Update a driver");
             Console.WriteLine("(3) Remove a driver");
             Console.WriteLine("(4) Show all drivers");
-            //Console.WriteLine("(4) Add a vehicle");
-            //Console.WriteLine("(5) Update a vehicle");
-            //Console.WriteLine("(6) Remove a vehicle");
+            Console.WriteLine("(0) Return to previous menu");
             //Console.WriteLine("(7) Add a route");
             //Console.WriteLine("(8) Update a route");
             //Console.WriteLine("(9) Remove a route");
-            //Console.WriteLine("(0) Return to previous menu");
 
             Console.WriteLine("Please select a number from the options above");
-            int num = GetSelectionForMenu();
+            int num = GetIntFromUser();
 
             try
             {
@@ -126,25 +187,9 @@ namespace GalacticDeliveryRace
                         foreach (var d in drivers)
                             Console.WriteLine($"Id: {d.Key}, Driver Name: {d.Value.Name} ");
                         break;
-                    case 5:
-
-                        break;
-                    case 6:
-
-                        break;
-                    case 7:
-
-                        break;
-                    case 8:
-
-                        break;
-                    case 9:
-
-                        break;
                     case 0:
                         return;
                     default:
-                        Console.WriteLine($"{num} Is not a valid option");
                         break;
                 }
                 Console.WriteLine("\n\nHit Enter for main menu");
@@ -176,7 +221,7 @@ namespace GalacticDeliveryRace
             return name.Trim();
         }
 
-        private static int GetSelectionForMenu()
+        private static int GetIntFromUser()
         {
             int num;
             var selectedOp = Console.ReadLine();
