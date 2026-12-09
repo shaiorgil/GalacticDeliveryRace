@@ -87,24 +87,26 @@ namespace GalacticDeliveryRace
                 switch (num)
                 {
                     case 1:
-                        Console.WriteLine("Vehicle type?");
-                        string name = GetStringFromUser();
-                        Console.WriteLine("Vehicle Id?");
+                        Console.WriteLine("Vehicle type to add?");
+                        var types = _vehicles.GetAllVehicleTypes().ToList();
+                        for (var i = 0; i < types.Count(); i++)
+                            Console.WriteLine($"\t({i}) {types[i].TypeName}");
+
+                        var typeSelection = GetIntFromUser();
+                        Console.WriteLine("Vehicle id to add?");
                         long id = GetLongFromUser();
-                        if (_drivers.Add(new Driver(id, name)))
-                            PrintResult($"Driver name {name}, id {id} added sucessfully", ConsoleColor.Green);
+
+                        if (_vehicles.AddVehicle(new Vehicle(id, types[typeSelection])))
+                            PrintResult($"Vehicle type {types[typeSelection].TypeName}, id {id} added sucessfully", ConsoleColor.Green);
                         else
-                            PrintResult("Failed to add driver, this id already exists", ConsoleColor.Red);
+                            PrintResult("Failed to add Vehicle, this id already exists", ConsoleColor.Red);
                         break;
                     case 2:
-                        //Console.WriteLine("Driver Id to update?");
-                        //id = GetLongFromUser();
-                        //Console.WriteLine("New driver Name?");
-                        //name = GetStringFromUser();
-                        //if (_drivers.Update(new Driver(id, name)))
-                        //    PrintResult($"Driver name {name}, id {id} updated sucessfully", ConsoleColor.Green);
-                        //else
-                        //    PrintResult($"Failed to update driver with id {id}. Make sure the driver had already been added, and validate id details", ConsoleColor.Red);
+                        Console.WriteLine("Vehicle Id?");
+                        id = GetLongFromUser();
+
+
+
                         break;
                     case 3:
                         //Console.WriteLine("Driver Id to delete?");
@@ -154,7 +156,7 @@ namespace GalacticDeliveryRace
                 switch (num)
                 {
                     case 1:
-                        Console.WriteLine("Driver Name?");
+                        Console.WriteLine("Driver Name to add?");
                         string name = GetStringFromUser();
                         Console.WriteLine("Driver Id?");
                         long id = GetLongFromUser();
@@ -174,7 +176,7 @@ namespace GalacticDeliveryRace
                             PrintResult($"Failed to update driver with id {id}. Make sure the driver had already been added, and validate id details", ConsoleColor.Red);
                         break;
                     case 3:
-                        Console.WriteLine("Driver Id to delete?");
+                        Console.WriteLine("Driver Id to remove?");
                         id = GetLongFromUser();
                         var driver = _drivers.Remove(id);
                         if (driver != null)

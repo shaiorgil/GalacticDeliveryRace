@@ -6,19 +6,15 @@ namespace GalacticDeliveryRace.DataAccessLayer.Entities
 {
     public class Vehicle
     {
+        public VehicleType Type{ get; }
 
-        private readonly int _capacityTons;
-
-        public int CapacityTons { get; private set; }
-
-        // VehicleId shouldn't change
+        // Vehicle Id shouldn't change
         public long VehicleId { get; }
 
-        public Vehicle(long vehicleId, int capacityTons)
+        public Vehicle(long vehicleId, VehicleType type)
         {
             VehicleId = vehicleId;
-            _capacityTons = capacityTons;
+            Type = type;
         }
-
     }
 }
