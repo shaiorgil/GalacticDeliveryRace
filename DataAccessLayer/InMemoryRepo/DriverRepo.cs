@@ -60,16 +60,18 @@ namespace GalacticDeliveryRace.DataAccessLayer.InMemoryRepo
         {
             try
             {
-                var driver = _fleet.Drivers[id];
-                if (driver != null)
+                Driver driver;
+                if (_fleet.Drivers.ContainsKey(id))         //not "logging" success to keep console\log clean
                 {
-                    _fleet.Drivers.Remove(id);//not "logging" success to keep console\log clean
+                    driver = _fleet.Drivers[id];
+                    _fleet.Drivers.Remove(id);
+                    return driver;
                 }
                 else
                 {
                     RepoHelper.Log($"Failed to remove. Driver with id {id} doesn't exist");
                 }
-                return driver;
+                return null;
             }
             catch (Exception e)
             {

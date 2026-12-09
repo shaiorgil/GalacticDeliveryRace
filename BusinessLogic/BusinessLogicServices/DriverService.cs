@@ -49,7 +49,7 @@ namespace BusinessLogic.BusinessLogicServices
         public Driver Remove(long id)
         {
             var driver = _driverRepo.Remove(id);
-            if (driver != null)
+            if (driver == null)
                 Log($"Failed to remove driver with id {id}. Driver doesn't exist");
 
             return driver;

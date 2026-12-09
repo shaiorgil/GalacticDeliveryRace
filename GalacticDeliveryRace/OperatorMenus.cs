@@ -145,7 +145,7 @@ namespace GalacticDeliveryRace
                         Console.WriteLine($"{num} Is not a valid option");
                         break;
                 }
-                Console.WriteLine("\n\nHit Enter to proceed");
+                Console.WriteLine("\n\nHit Enter for main menu");
                 Console.ReadLine();
                 Console.Clear();
             }
