@@ -1,4 +1,5 @@
-﻿using GalacticDeliveryRace.DataAccessLayer.Entities;
+﻿using DataAccessLayer;
+using GalacticDeliveryRace.DataAccessLayer.Entities;
 using GalacticDeliveryRace.DataAccessLayer.RepoInterfaces;
 using System;
 using System.Collections.Generic;
@@ -22,10 +23,32 @@ namespace GalacticDeliveryRace.DataAccessLayer.InMemoryRepo
             }
             catch (Exception e)
             {
-                Console.WriteLine($"Error adding Driver {driver.Name}. Details: {e.Message}"); // this would be in a log file
+                RepoHelper.Log($"Error adding Driver {driver.Name}. Details: {e.Message}");
                 return false;
             }
+        }
 
+        public bool Update(Driver driver)
+        {
+            try
+            {
+                if (_fleet.Drivers.ContainsKey(driver.DriverId))
+                {
+                    _fleet.Drivers[driver.DriverId].Name = driver.Name; //not "logging" success to keep console\log clean
+                    return true;
+                }
+                else
+                {
+                    RepoHelper.Log($"Driver with ID {driver.DriverId} doesn't exist");
+                    return false;
+                }
+                
+            }
+            catch (Exception e)
+            {
+                RepoHelper.Log($"Error updating Driver {driver.Name}. Details: {e.Message}");
+                return false;
+            }
         }
 
         public IEnumerable<Driver> GetAllDrivers()
@@ -34,11 +57,6 @@ namespace GalacticDeliveryRace.DataAccessLayer.InMemoryRepo
         }
 
         public bool Remove(long id)
-        {
-            throw new NotImplementedException();
-        }
-
-        public bool Update(Driver driver)
         {
             throw new NotImplementedException();
         }

@@ -23,7 +23,20 @@ namespace BusinessLogic.BusinessLogicServices
             }
             else
             {
-                Log("Failed to add user, ID already exists");
+                Log("Failed to add driver, ID already exists");
+                return false;
+            }
+        }
+
+        public bool Update(Driver driver)
+        {
+            if (_driverRepo.Update(driver))
+            {
+                return true;
+            }
+            else
+            {
+                Log($"Failed to update driver with id {driver.DriverId}. Driver doesn't exist");
                 return false;
             }
         }
@@ -38,14 +51,9 @@ namespace BusinessLogic.BusinessLogicServices
             throw new NotImplementedException();
         }
 
-        public bool Update(Driver driver)
-        {
-            throw new NotImplementedException();
-        }
-
         public void Log(string text)
         {
-            Console.WriteLine($"{DateTime.UtcNow}(UTC) BL log: {text}");
+            Console.WriteLine($"{DateTime.UtcNow}(UTC) BL  log: {text}");
         }
     }
 }

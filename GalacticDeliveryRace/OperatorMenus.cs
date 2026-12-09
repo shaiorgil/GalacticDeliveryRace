@@ -95,12 +95,19 @@ namespace GalacticDeliveryRace
                         Console.WriteLine("Driver Id?");
                         long id = GetLongFromUser();
                         if (_drivers.Add(new Driver(id, name)))
-                            PrintResult($"Driver name {name}, id {id} Added sucessfully", ConsoleColor.Green);
+                            PrintResult($"Driver name {name}, id {id} added sucessfully", ConsoleColor.Green);
                         else
-                            PrintResult("Failed to add user, ID already exists", ConsoleColor.Red);
+                            PrintResult("Failed to add driver, this ID already exists", ConsoleColor.Red);
                         break;
                     case 2:
-
+                        Console.WriteLine("Driver Id to update?");
+                        id = GetLongFromUser();
+                        Console.WriteLine("New driver Name?");
+                        name = GetStringFromUser();
+                        if (_drivers.Update(new Driver(id, name)))
+                            PrintResult($"Driver name {name}, id {id} updated sucessfully", ConsoleColor.Green);
+                        else
+                            PrintResult($"Failed to update driver with id {id}. Make sure the driver had already been added, and validate id details", ConsoleColor.Red);
                         break;
                     case 3:
 
