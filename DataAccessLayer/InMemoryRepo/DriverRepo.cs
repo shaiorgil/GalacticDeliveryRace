@@ -23,7 +23,7 @@ namespace GalacticDeliveryRace.DataAccessLayer.InMemoryRepo
             }
             catch (Exception e)
             {
-                RepoHelper.Log($"Error adding Driver {driver.Name}. Details: {e.Message}");
+                RepoHelper.Log($"Error adding driver {driver.Name}. Details: {e.Message}");
                 return false;
             }
         }
@@ -39,14 +39,14 @@ namespace GalacticDeliveryRace.DataAccessLayer.InMemoryRepo
                 }
                 else
                 {
-                    RepoHelper.Log($"Driver with ID {driver.DriverId} doesn't exist");
+                    RepoHelper.Log($"Driver with id {driver.DriverId} doesn't exist");
                     return false;
                 }
                 
             }
             catch (Exception e)
             {
-                RepoHelper.Log($"Error updating Driver {driver.Name}. Details: {e.Message}");
+                RepoHelper.Log($"Error updating driver {driver.Name}. Details: {e.Message}");
                 return false;
             }
         }
@@ -56,9 +56,26 @@ namespace GalacticDeliveryRace.DataAccessLayer.InMemoryRepo
             throw new NotImplementedException();
         }
 
-        public bool Remove(long id)
+        public Driver Remove(long id)
         {
-            throw new NotImplementedException();
+            try
+            {
+                var driver = _fleet.Drivers[id];
+                if (driver != null)
+                {
+                    _fleet.Drivers.Remove(id);//not "logging" success to keep console\log clean
+                }
+                else
+                {
+                    RepoHelper.Log($"Failed to remove. Driver with id {id} doesn't exist");
+                }
+                return driver;
+            }
+            catch (Exception e)
+            {
+                RepoHelper.Log($"Error removing driver {id}. Details: {e.Message}");
+                return null;
+            }
         }
     }
 }

@@ -37,10 +37,12 @@ namespace GalacticDeliveryRace
             {
                 Console.WriteLine("Type an operation number from the menu below:");
                 Console.WriteLine("(1) Manage drivers, vehicles and routes");
-                Console.WriteLine("(2) Create and Track deliveries");
-                Console.WriteLine("(3) Add an event to on-going delivery");
-                Console.WriteLine("(4) Print trip summary");
-                Console.WriteLine("(5) Quit");
+                Console.WriteLine("(2) Manage vehicles and routes");
+                Console.WriteLine("(3) Manage routes");
+                Console.WriteLine("(4) Create and Track deliveries");
+                Console.WriteLine("(5) Add an event to on-going delivery");
+                Console.WriteLine("(6) Print trip summary");
+                Console.WriteLine("(7) Quit");
 
                 Console.WriteLine("Please select a number from the options above");
                 int num = GetSelectionForMenu();
@@ -49,7 +51,7 @@ namespace GalacticDeliveryRace
                 {
                     case 1:
                         Console.WriteLine("Which operation?");
-                        EntityManagementMenu();
+                        DriverManagementMenu();
                         break;
                     case 2:
                         // EntityManagementMenu();
@@ -69,18 +71,19 @@ namespace GalacticDeliveryRace
             }
         }
 
-        private void EntityManagementMenu()
+        private void DriverManagementMenu()
         {
             Console.WriteLine("(1) Add a driver");
-            Console.WriteLine("(2) Update a Drive");
-            Console.WriteLine("(3) Remove a Drive");
-            Console.WriteLine("(4) Add a vehicle");
-            Console.WriteLine("(5) Update a vehicle");
-            Console.WriteLine("(6) Remove a vehicle");
-            Console.WriteLine("(7) Add a route");
-            Console.WriteLine("(8) Update a route");
-            Console.WriteLine("(9) Remove a route");
-            Console.WriteLine("(0) Return to previous menu");
+            Console.WriteLine("(2) Update a driver");
+            Console.WriteLine("(3) Remove a driver");
+            Console.WriteLine("(4) Show all drivers");
+            //Console.WriteLine("(4) Add a vehicle");
+            //Console.WriteLine("(5) Update a vehicle");
+            //Console.WriteLine("(6) Remove a vehicle");
+            //Console.WriteLine("(7) Add a route");
+            //Console.WriteLine("(8) Update a route");
+            //Console.WriteLine("(9) Remove a route");
+            //Console.WriteLine("(0) Return to previous menu");
 
             Console.WriteLine("Please select a number from the options above");
             int num = GetSelectionForMenu();
@@ -97,7 +100,7 @@ namespace GalacticDeliveryRace
                         if (_drivers.Add(new Driver(id, name)))
                             PrintResult($"Driver name {name}, id {id} added sucessfully", ConsoleColor.Green);
                         else
-                            PrintResult("Failed to add driver, this ID already exists", ConsoleColor.Red);
+                            PrintResult("Failed to add driver, this id already exists", ConsoleColor.Red);
                         break;
                     case 2:
                         Console.WriteLine("Driver Id to update?");
@@ -110,7 +113,13 @@ namespace GalacticDeliveryRace
                             PrintResult($"Failed to update driver with id {id}. Make sure the driver had already been added, and validate id details", ConsoleColor.Red);
                         break;
                     case 3:
-
+                        Console.WriteLine("Driver Id to delete?");
+                         id = GetLongFromUser();
+                        var driver = _drivers.Remove(id);
+                        if (driver != null)
+                            PrintResult($"Driver name {driver.Name}, id {driver.DriverId} sucessfully removed", ConsoleColor.Green);
+                        else
+                            PrintResult($"Failed to remove driver with id {id}, id doesn't exist. Make sure the driver had already been added, and validate id details", ConsoleColor.Red);
                         break;
                     case 4:
 

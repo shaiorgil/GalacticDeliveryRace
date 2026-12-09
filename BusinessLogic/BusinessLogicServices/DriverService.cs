@@ -46,9 +46,13 @@ namespace BusinessLogic.BusinessLogicServices
             throw new NotImplementedException();
         }
 
-        public bool Remove(long id)
+        public Driver Remove(long id)
         {
-            throw new NotImplementedException();
+            var driver = _driverRepo.Remove(id);
+            if (driver != null)
+                Log($"Failed to remove driver with id {id}. Driver doesn't exist");
+
+            return driver;
         }
 
         public void Log(string text)
