@@ -41,9 +41,9 @@ namespace BusinessLogic.BusinessLogicServices
             }
         }
 
-        public IEnumerable<Driver> GetAllDrivers()
+        public IDictionary<long, Driver> GetAllDrivers()
         {
-            throw new NotImplementedException();
+            return _driverRepo.GetAllDrivers();
         }
 
         public Driver Remove(long id)

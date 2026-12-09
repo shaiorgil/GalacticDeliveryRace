@@ -114,7 +114,7 @@ namespace GalacticDeliveryRace
                         break;
                     case 3:
                         Console.WriteLine("Driver Id to delete?");
-                         id = GetLongFromUser();
+                        id = GetLongFromUser();
                         var driver = _drivers.Remove(id);
                         if (driver != null)
                             PrintResult($"Driver name {driver.Name}, id {driver.DriverId} sucessfully removed", ConsoleColor.Green);
@@ -122,7 +122,9 @@ namespace GalacticDeliveryRace
                             PrintResult($"Failed to remove driver with id {id}, id doesn't exist. Make sure the driver had already been added, and validate id details", ConsoleColor.Red);
                         break;
                     case 4:
-
+                        var drivers = _drivers.GetAllDrivers();
+                        foreach (var d in drivers)
+                            Console.WriteLine($"Id: {d.Key}, Driver Name: {d.Value.Name} ");
                         break;
                     case 5:
 
@@ -149,8 +151,8 @@ namespace GalacticDeliveryRace
                 Console.ReadLine();
                 Console.Clear();
             }
-            catch (Exception ex) 
-            { 
+            catch (Exception ex)
+            {
                 Console.WriteLine($"Error occurd {ex.Message}\nReturning to Main Menu");
             }
         }
@@ -187,7 +189,7 @@ namespace GalacticDeliveryRace
             return num;
         }
 
-        private static  long GetLongFromUser()
+        private static long GetLongFromUser()
         {
             long num;
             var selectedOp = Console.ReadLine();

@@ -42,7 +42,7 @@ namespace GalacticDeliveryRace.DataAccessLayer.InMemoryRepo
                     RepoHelper.Log($"Driver with id {driver.DriverId} doesn't exist");
                     return false;
                 }
-                
+
             }
             catch (Exception e)
             {
@@ -51,9 +51,17 @@ namespace GalacticDeliveryRace.DataAccessLayer.InMemoryRepo
             }
         }
 
-        public IEnumerable<Driver> GetAllDrivers()
+        public IDictionary<long, Driver> GetAllDrivers()
         {
-            throw new NotImplementedException();
+            try
+            {
+                return _fleet.Drivers;
+            }
+            catch
+            {
+                RepoHelper.Log("Failed to get all drivers");
+                return new Dictionary<long, Driver>();
+            }
         }
 
         public Driver Remove(long id)
