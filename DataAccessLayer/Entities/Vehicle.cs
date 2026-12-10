@@ -6,7 +6,7 @@ namespace GalacticDeliveryRace.DataAccessLayer.Entities
 {
     public class Vehicle
     {
-        public VehicleType Type{ get; }
+        public VehicleType Type{ get; set; }
 
         // Vehicle Id shouldn't change
         public long VehicleId { get; }

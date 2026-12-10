@@ -34,5 +34,27 @@ namespace GalacticDeliveryRace.DataAccessLayer.InMemoryRepo
             return _fleet.VehicleTypes;
         }
 
+        public bool UpdateVehicle(Vehicle vehicle)
+        {
+            try
+            {
+                if (_fleet.Vehicles.ContainsKey(vehicle.VehicleId))
+                {
+                    _fleet.Vehicles[vehicle.VehicleId].Type = vehicle.Type; //not "logging" success to keep console\log clean
+                    return true;
+                }
+                else
+                {
+                    RepoHelper.Log($"Vehicle with id {vehicle.VehicleId} doesn't exist");
+                    return false;
+                }
+
+            }
+            catch (Exception e)
+            {
+                RepoHelper.Log($"Error updating vehicle {vehicle.VehicleId}. Details: {e.Message}");
+                return false;
+            }
+        }
     }
 }

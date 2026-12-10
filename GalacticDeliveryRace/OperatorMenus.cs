@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.IO.Pipes;
 using System.Text;
+using System.Xml.Linq;
 
 namespace GalacticDeliveryRace
 {
@@ -88,25 +89,25 @@ namespace GalacticDeliveryRace
                 {
                     case 1:
                         Console.WriteLine("Vehicle type to add?");
-                        var types = _vehicles.GetAllVehicleTypes().ToList();
-                        for (var i = 0; i < types.Count(); i++)
-                            Console.WriteLine($"\t({i}) {types[i].TypeName}");
-
-                        var typeSelection = GetIntFromUser();
+                        List<VehicleType> types;
+                        var type = SelectFromVehicleTypes();
                         Console.WriteLine("Vehicle id to add?");
                         long id = GetLongFromUser();
 
-                        if (_vehicles.AddVehicle(new Vehicle(id, types[typeSelection])))
-                            PrintResult($"Vehicle type {types[typeSelection].TypeName}, id {id} added sucessfully", ConsoleColor.Green);
+                        if (_vehicles.AddVehicle(new Vehicle(id, type)))
+                            PrintResult($"Vehicle type {type.TypeName}, id {id} added sucessfully", ConsoleColor.Green);
                         else
                             PrintResult("Failed to add Vehicle, this id already exists", ConsoleColor.Red);
                         break;
                     case 2:
-                        Console.WriteLine("Vehicle Id?");
+                        Console.WriteLine("Vehicle Id to update?");
                         id = GetLongFromUser();
-
-
-
+                        Console.WriteLine("Vehicle type to chnage to?");
+                        type = SelectFromVehicleTypes();
+                        if (_vehicles.UpdateVehicle(new Vehicle(id, type)))
+                            PrintResult($"Vehicle {id}, updated sucessfully", ConsoleColor.Green);
+                        else
+                            PrintResult($"Failed to update vehicle with id {id}. Make sure the vehicle had already been added, and validate id details", ConsoleColor.Red);
                         break;
                     case 3:
                         //Console.WriteLine("Driver Id to delete?");
@@ -135,6 +136,15 @@ namespace GalacticDeliveryRace
             {
                 Console.WriteLine($"Error occurd {ex.Message}\nReturning to Main Menu");
             }
+        }
+
+        private VehicleType SelectFromVehicleTypes()
+        {
+            var types = _vehicles.GetAllVehicleTypes().ToList();
+            for (var i = 0; i < types.Count(); i++)
+                Console.WriteLine($"\t({i}) {types[i].TypeName}");
+            int typeSelection = GetIntFromUser();
+            return types[typeSelection];
         }
 
         private void DriverManagementMenu()

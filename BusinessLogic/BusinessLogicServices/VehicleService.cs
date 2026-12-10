@@ -35,5 +35,17 @@ namespace BusinessLogic.BusinessLogicServices
             return _vehicleRepo.GetAllVehicleTypes();
         }
 
+        public bool UpdateVehicle(Vehicle vehicle)
+        {
+            if (_vehicleRepo.UpdateVehicle(vehicle))
+            {
+                return true;
+            }
+            else
+            {
+                DalHelper.Log($"Failed to update vehicle with id {vehicle.VehicleId}. Vehicle doesn't exist");
+                return false;
+            }
+        }
     }
 }
