@@ -37,9 +37,7 @@ namespace GalacticDeliveryRace
                 Console.WriteLine("(1) Manage drivers");
                 Console.WriteLine("(2) Manage vehicles");
                 Console.WriteLine("(3) Manage routes");
-                Console.WriteLine("(4) Create and Track deliveries");
-                Console.WriteLine("(5) Add an event to on-going delivery");
-                Console.WriteLine("(6) Print trip summary");
+                Console.WriteLine("(4) Manage trips and trip-events"); // "(7) Print trip summary" // Add an event to on-going delivery // Create and Track deliveries"
                 Console.WriteLine("(0) Quit");
 
                 Console.WriteLine("Please select a number from the options above");
@@ -112,12 +110,16 @@ namespace GalacticDeliveryRace
                         //    PrintResult($"Failed to update vehicle with id {id}. Make sure the vehicle had already been added, and validate id details", ConsoleColor.Red);
                         break;
                     case 3:
-                        //Console.WriteLine("Vehicle Id to remove?");
-                        //id = GetLongFromUser();
-                        //if (_vehicles.RemoveVehicle(id))
-                        //    PrintResult($"Vehicle id {id} sucessfully removed", ConsoleColor.Green);
-                        //else
-                        //    PrintResult($"Failed to remove vehicle with id {id}, id doesn't exist. Make sure the vehicle had already been added, and validate id details", ConsoleColor.Red);
+                        Console.WriteLine("Route Id to remove?");
+                        foreach (var r in _routes.GetAllRoutes())
+                            Console.WriteLine($"\tRoute Id: {r.Id}, Route name: {r.Name}");
+
+                        long id = GetLongFromUser();
+                        var route = _routes.RemoveRoute(id);
+                        if (route != null)
+                            PrintResult($"Route {route.Name} id {id} sucessfully removed", ConsoleColor.Green);
+                        else
+                            PrintResult($"Failed to remove route with id {id}, id doesn't exist. Make sure the route had already been added, and validate id details", ConsoleColor.Red);
                         break;
                     case 4:
                         var routes = _routes.GetAllRoutes();

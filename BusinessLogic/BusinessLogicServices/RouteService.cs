@@ -23,9 +23,13 @@ namespace BusinessLogic.BusinessLogicServices
             return _routeRepo.GetAllRoutes();       
         }
 
-        public bool RemoveRoute(long id)
+        public Route? RemoveRoute(long id)
         {
-            throw new NotImplementedException();
+            var route = _routeRepo.RemoveRoute(id);
+            if (route == null)
+                DalHelper.Log($"Failed to remove route with id {id}. Route doesn't exist");
+
+            return route;
         }
 
         public bool UpdateRoute(Route route)

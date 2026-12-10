@@ -10,6 +10,6 @@ namespace BusinessLogic.BusinessLogicInterfaces
         IEnumerable<Route> GetAllRoutes();
         bool AddRoute(Route route);
         bool UpdateRoute(Route route);
-        bool RemoveRoute(long id);
+        Route? RemoveRoute(long id);
     }
 }
