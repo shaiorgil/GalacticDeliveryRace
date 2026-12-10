@@ -26,13 +26,9 @@ namespace GalacticDeliveryRace
 
         public void ExecuteMenu()
         {
-            int exitFlag = 0;
-            while (exitFlag != -1)
-            {
-                exitFlag = MainMenuOptions();
-            }
+            MainMenuOptions();
         }
-        private int MainMenuOptions()
+        private void MainMenuOptions()
         {
             while (true)
             {
@@ -43,7 +39,7 @@ namespace GalacticDeliveryRace
                 Console.WriteLine("(4) Create and Track deliveries");
                 Console.WriteLine("(5) Add an event to on-going delivery");
                 Console.WriteLine("(6) Print trip summary");
-                Console.WriteLine("(7) Quit");
+                Console.WriteLine("(0) Quit");
 
                 Console.WriteLine("Please select a number from the options above");
                 int num = GetIntFromUser();
@@ -58,17 +54,103 @@ namespace GalacticDeliveryRace
                         VehicleManagementMenu();
                         break;
                     case 3:
-                        // EntityManagementMenu();
+                        RouteManagementMenu();
                         break;
                     case 4:
                         // EntityManagementMenu();
                         break;
                     case 5:
-                        return -1;
+                        break;
+                    case 0:
+                        Console.WriteLine("Thank you for using Galactic Delivery Race software, come again!");
+                        return;
                     default:
                         break;
                 }
             }
+        }
+
+        private void RouteManagementMenu()
+        {
+
+            Console.WriteLine("(1) Add a route");
+            Console.WriteLine("(2) Update a route");
+            Console.WriteLine("(3) Remove a route");
+            Console.WriteLine("(4) Show all routes");
+            Console.WriteLine("(0) Return to previous menu");
+
+            Console.WriteLine("Please select a number from the options above");
+            int num = GetIntFromUser();
+
+            try
+            {
+                switch (num)
+                {
+                    case 1:
+                        Console.WriteLine("Route name?");
+                        var name = GetStringFromUser();
+                        Console.WriteLine("Route origin? (free text)");
+                        var origin = GetStringFromUser();
+                        Console.WriteLine("Route destination? (free text)");
+                        var destination = GetStringFromUser();
+                        var checkpoints = GetCheckpointsFromUser();
+
+                        if (_routes.AddRoute(new Route(origin, destination, checkpoints)))
+                            PrintResult($"Route {name} created: \nOrigin: {origin}\nDestination: {destination}\nCheckpoints: {string.Join(", ", checkpoints.Select(x => x.Name))}", ConsoleColor.Green);
+                        else
+                            PrintResult($"Failed to add route {name}", ConsoleColor.Red);
+                        break;
+                    case 2:
+                        //Console.WriteLine("Vehicle Id to update?");
+                        //id = GetLongFromUser();
+                        //Console.WriteLine("Vehicle type to set?");
+                        //type = SelectFromVehicleTypes();
+                        //if (_vehicles.UpdateVehicle(new Vehicle(id, type)))
+                        //    PrintResult($"Vehicle {id}, updated sucessfully", ConsoleColor.Green);
+                        //else
+                        //    PrintResult($"Failed to update vehicle with id {id}. Make sure the vehicle had already been added, and validate id details", ConsoleColor.Red);
+                        break;
+                    case 3:
+                        //Console.WriteLine("Vehicle Id to remove?");
+                        //id = GetLongFromUser();
+                        //if (_vehicles.RemoveVehicle(id))
+                        //    PrintResult($"Vehicle id {id} sucessfully removed", ConsoleColor.Green);
+                        //else
+                        //    PrintResult($"Failed to remove vehicle with id {id}, id doesn't exist. Make sure the vehicle had already been added, and validate id details", ConsoleColor.Red);
+                        break;
+                    case 4:
+                    //var vehicles = _vehicles.GetAllVehicles();
+                    //foreach (var v in vehicles)
+                    //    Console.WriteLine($"\tId: {v.VehicleId}, Vehicle Type: {v.Type.TypeName} ");
+                    //break;
+                    case 0:
+                        Console.Clear();
+                        return;
+                    default:
+                        break;
+                }
+                Console.WriteLine("\n\nHit Enter to proceed to main menu");
+                Console.ReadLine();
+                Console.Clear();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error occurd {ex.Message}\nReturning to Main Menu");
+            }
+        }
+
+        private static List<Checkpoint> GetCheckpointsFromUser()
+        {
+            Console.WriteLine("How many checkpoints?");
+            var numOfCheckpoints = GetIntFromUser();
+            var checkpoints = new List<Checkpoint>();
+            for (var i = 0; i < numOfCheckpoints; i++)
+            {
+                Console.WriteLine($"Checkpoint ({i + 1})'s name:");
+                checkpoints.Add(new Checkpoint(GetStringFromUser()));
+            }
+
+            return checkpoints;
         }
 
         private void VehicleManagementMenu()
@@ -88,7 +170,7 @@ namespace GalacticDeliveryRace
                 switch (num)
                 {
                     case 1:
-                        Console.WriteLine("Vehicle type to add?");
+                        Console.WriteLine("Vehicle type?");
                         var type = SelectFromVehicleTypes();
                         Console.WriteLine("Vehicle id to add?");
                         long id = GetLongFromUser();
@@ -96,7 +178,7 @@ namespace GalacticDeliveryRace
                         if (_vehicles.AddVehicle(new Vehicle(id, type)))
                             PrintResult($"Vehicle type {type.TypeName}, id {id} added sucessfully", ConsoleColor.Green);
                         else
-                            PrintResult("Failed to add Vehicle, this id already exists", ConsoleColor.Red);
+                            PrintResult("Failed to add vehicle, this id already exists", ConsoleColor.Red);
                         break;
                     case 2:
                         Console.WriteLine("Vehicle Id to update?");
@@ -165,7 +247,7 @@ namespace GalacticDeliveryRace
                 switch (num)
                 {
                     case 1:
-                        Console.WriteLine("Driver Name to add?");
+                        Console.WriteLine("Driver Name?");
                         string name = GetStringFromUser();
                         Console.WriteLine("Driver Id?");
                         long id = GetLongFromUser();

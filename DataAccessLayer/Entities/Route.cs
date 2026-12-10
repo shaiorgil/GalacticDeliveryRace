@@ -10,9 +10,9 @@ namespace GalacticDeliveryRace.DataAccessLayer.Entities
         public string Origin { get; }
         public string Destination { get; }
 
-        public readonly List<Checkpoint> Checkpoints = new List<Checkpoint>();
+        public IReadOnlyList<Checkpoint> Checkpoints { get; }
 
-        public Route(string origin, string destination, List<Checkpoint> checkpoints)
+        public Route(string origin, string destination, IReadOnlyList<Checkpoint> checkpoints)
         {
             Origin = origin;
             Destination = destination;

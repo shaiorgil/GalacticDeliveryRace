@@ -13,20 +13,20 @@ namespace GalacticDeliveryRace.DataAccessLayer.InMemoryRepo
 
         public bool Add(Driver driver)
         {
-                return _fleet.Drivers.TryAdd(driver.DriverId, driver);
+            return _fleet.Drivers.TryAdd(driver.DriverId, driver);
         }
 
         public bool Update(Driver driver)
         {
-                if (_fleet.Drivers.ContainsKey(driver.DriverId))
-                {
-                    _fleet.Drivers[driver.DriverId].Name = driver.Name;
-                    return true;
-                }
-                else
-                {
-                    return false;
-                }
+            if (_fleet.Drivers.ContainsKey(driver.DriverId))
+            {
+                _fleet.Drivers[driver.DriverId].Name = driver.Name;
+                return true;
+            }
+            else
+            {
+                return false;
+            }
         }
 
         public IEnumerable<Driver> GetAllDrivers()
