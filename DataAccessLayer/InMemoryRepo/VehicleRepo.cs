@@ -34,6 +34,30 @@ namespace GalacticDeliveryRace.DataAccessLayer.InMemoryRepo
             return _fleet.VehicleTypes;
         }
 
+        public bool RemoveVehicle(long id)
+        {
+            try
+            {
+                Vehicle vehicle;
+                if (_fleet.Vehicles.ContainsKey(id))         //not "logging" success to keep console\log clean
+                {
+                    vehicle = _fleet.Vehicles[id];
+                    _fleet.Vehicles.Remove(id);
+                    return true;
+                }
+                else
+                {
+                    RepoHelper.Log($"Failed to remove. Vehicle with id {id} doesn't exist");
+                }
+                return false;
+            }
+            catch (Exception e)
+            {
+                RepoHelper.Log($"Error removing vehicle {id}. Details: {e.Message}");
+                return false;
+            }
+        }
+
         public bool UpdateVehicle(Vehicle vehicle)
         {
             try

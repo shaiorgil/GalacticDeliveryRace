@@ -110,13 +110,13 @@ namespace GalacticDeliveryRace
                             PrintResult($"Failed to update vehicle with id {id}. Make sure the vehicle had already been added, and validate id details", ConsoleColor.Red);
                         break;
                     case 3:
-                        //Console.WriteLine("Driver Id to delete?");
-                        //id = GetLongFromUser();
-                        //var driver = _drivers.Remove(id);
-                        //if (driver != null)
-                        //    PrintResult($"Driver name {driver.Name}, id {driver.DriverId} sucessfully removed", ConsoleColor.Green);
-                        //else
-                        //    PrintResult($"Failed to remove driver with id {id}, id doesn't exist. Make sure the driver had already been added, and validate id details", ConsoleColor.Red);
+                        Console.WriteLine("Vehicle Id to remove?");
+                        id = GetLongFromUser();
+                        var vehicle = _vehicles.RemoveVehicle(id);
+                        if (vehicle)
+                            PrintResult($"Vehicle id {id} sucessfully removed", ConsoleColor.Green);
+                        else
+                            PrintResult($"Failed to remove vehicle with id {id}, id doesn't exist. Make sure the vehicle had already been added, and validate id details", ConsoleColor.Red);
                         break;
                     case 4:
                         //var drivers = _drivers.GetAllDrivers();

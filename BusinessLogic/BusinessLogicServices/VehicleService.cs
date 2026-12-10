@@ -35,6 +35,15 @@ namespace BusinessLogic.BusinessLogicServices
             return _vehicleRepo.GetAllVehicleTypes();
         }
 
+        public bool RemoveVehicle(long id)
+        {
+            var vehicle = _vehicleRepo.RemoveVehicle(id);
+            if (vehicle)
+                DalHelper.Log($"Failed to remove vehicle with id {id}. Vehicle doesn't exist");
+
+            return vehicle;
+        }
+
         public bool UpdateVehicle(Vehicle vehicle)
         {
             if (_vehicleRepo.UpdateVehicle(vehicle))
