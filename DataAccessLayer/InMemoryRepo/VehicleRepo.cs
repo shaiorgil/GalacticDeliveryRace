@@ -29,6 +29,19 @@ namespace GalacticDeliveryRace.DataAccessLayer.InMemoryRepo
             }
         }
 
+        public IEnumerable<Vehicle> GetAllVehicles()
+        {
+            try
+            {
+                return _fleet.Vehicles.Values;
+            }
+            catch
+            {
+                RepoHelper.Log("Failed to get all vehicles");
+                return Enumerable.Empty<Vehicle>();
+            }
+        }
+
         public IEnumerable<VehicleType> GetAllVehicleTypes()
         {
             return _fleet.VehicleTypes;

@@ -77,7 +77,7 @@ namespace GalacticDeliveryRace
             Console.WriteLine("(1) Add a vehicle");
             Console.WriteLine("(2) Update a vehicle");
             Console.WriteLine("(3) Remove a vehicle");
-            Console.WriteLine("(4) Add a route");
+            Console.WriteLine("(4) Show all vehicles");
             Console.WriteLine("(0) Return to previous menu");
 
             Console.WriteLine("Please select a number from the options above");
@@ -119,9 +119,9 @@ namespace GalacticDeliveryRace
                             PrintResult($"Failed to remove vehicle with id {id}, id doesn't exist. Make sure the vehicle had already been added, and validate id details", ConsoleColor.Red);
                         break;
                     case 4:
-                        //var drivers = _drivers.GetAllDrivers();
-                        //foreach (var d in drivers)
-                        //    Console.WriteLine($"Id: {d.Key}, Driver Name: {d.Value.Name} ");
+                        var vehicles = _vehicles.GetAllVehicles();
+                        foreach (var v in vehicles)
+                            Console.WriteLine($"\tId: {v.VehicleId}, Vehicle Type: {v.Type.TypeName} ");
                         break;
                     case 0:
                         return;
@@ -197,7 +197,7 @@ namespace GalacticDeliveryRace
                     case 4:
                         var drivers = _drivers.GetAllDrivers();
                         foreach (var d in drivers)
-                            Console.WriteLine($"Id: {d.Key}, Driver Name: {d.Value.Name} ");
+                            Console.WriteLine($"\tId: {d.DriverId}, Driver Name: {d.Name} ");
                         break;
                     case 0:
                         return;

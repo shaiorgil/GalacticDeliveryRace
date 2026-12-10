@@ -30,6 +30,10 @@ namespace BusinessLogic.BusinessLogicServices
             }
         }
 
+        public IEnumerable<Vehicle> GetAllVehicles()
+        {
+            return _vehicleRepo.GetAllVehicles();        }
+
         public IEnumerable<VehicleType> GetAllVehicleTypes()
         {
             return _vehicleRepo.GetAllVehicleTypes();

@@ -11,6 +11,6 @@ namespace GalacticDeliveryRace.DataAccessLayer.RepoInterfaces
          bool Add(Driver driver);
          bool Update(Driver driver);
          Driver Remove(long id);
-        IDictionary<long, Driver> GetAllDrivers();
+        IEnumerable<Driver> GetAllDrivers();
     }
 }

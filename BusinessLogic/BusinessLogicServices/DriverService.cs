@@ -41,7 +41,7 @@ namespace BusinessLogic.BusinessLogicServices
             }
         }
 
-        public IDictionary<long, Driver> GetAllDrivers()
+        public IEnumerable<Driver> GetAllDrivers()
         {
             return _driverRepo.GetAllDrivers();
         }

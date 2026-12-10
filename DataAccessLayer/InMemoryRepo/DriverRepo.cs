@@ -51,16 +51,16 @@ namespace GalacticDeliveryRace.DataAccessLayer.InMemoryRepo
             }
         }
 
-        public IDictionary<long, Driver> GetAllDrivers()
+        public IEnumerable<Driver> GetAllDrivers()
         {
             try
             {
-                return _fleet.Drivers;
+                return _fleet.Drivers.Values;
             }
             catch
             {
                 RepoHelper.Log("Failed to get all drivers");
-                return new Dictionary<long, Driver>();
+                return Enumerable.Empty<Driver>();
             }
         }
 
