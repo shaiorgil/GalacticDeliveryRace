@@ -20,7 +20,7 @@ namespace BusinessLogic.BusinessLogicServices
 
         public IEnumerable<Route> GetAllRoutes()
         {
-            throw new NotImplementedException();
+            return _routeRepo.GetAllRoutes();       
         }
 
         public bool RemoveRoute(long id)

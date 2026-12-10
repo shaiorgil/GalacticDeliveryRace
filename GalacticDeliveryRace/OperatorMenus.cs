@@ -4,6 +4,7 @@ using GalacticDeliveryRace.DataAccessLayer.RepoInterfaces;
 using System;
 using System.Collections.Generic;
 using System.IO.Pipes;
+using System.Net.NetworkInformation;
 using System.Text;
 using System.Xml.Linq;
 
@@ -95,7 +96,7 @@ namespace GalacticDeliveryRace
                         var destination = GetStringFromUser();
                         var checkpoints = GetCheckpointsFromUser();
 
-                        if (_routes.AddRoute(new Route(origin, destination, checkpoints)))
+                        if (_routes.AddRoute(new Route(name, origin, destination, checkpoints)))
                             PrintResult($"Route {name} created: \nOrigin: {origin}\nDestination: {destination}\nCheckpoints: {string.Join(", ", checkpoints.Select(x => x.Name))}", ConsoleColor.Green);
                         else
                             PrintResult($"Failed to add route {name}", ConsoleColor.Red);
@@ -119,10 +120,10 @@ namespace GalacticDeliveryRace
                         //    PrintResult($"Failed to remove vehicle with id {id}, id doesn't exist. Make sure the vehicle had already been added, and validate id details", ConsoleColor.Red);
                         break;
                     case 4:
-                    //var vehicles = _vehicles.GetAllVehicles();
-                    //foreach (var v in vehicles)
-                    //    Console.WriteLine($"\tId: {v.VehicleId}, Vehicle Type: {v.Type.TypeName} ");
-                    //break;
+                        var routes = _routes.GetAllRoutes();
+                        foreach (var r in routes)
+                            Console.WriteLine($"\tRoute {r.Name}: \n\tRouteId: {r.Id} \n\tOrigin: {r.Origin}\n\tDestination: {r.Destination}\n\tCheckpoints: {string.Join(", ", r.Checkpoints.Select(x => x.Name))}\n");
+                        break;
                     case 0:
                         Console.Clear();
                         return;

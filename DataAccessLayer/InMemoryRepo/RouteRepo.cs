@@ -16,12 +16,13 @@ namespace GalacticDeliveryRace.DataAccessLayer.InMemoryRepo
 
         public bool AddRoute(Route route)
         {
-            return _fleet.Routes.TryAdd(_fleet.GetNextRouteId(), route);
-        }      
+            route.Id = _fleet.GetNextRouteId();
+            return _fleet.Routes.TryAdd(route.Id, route);
+        }
 
         public IEnumerable<Route> GetAllRoutes()
         {
-            throw new NotImplementedException();
+            return _fleet.Routes.Values;
         }
 
         public bool RemoveRoute(long id)

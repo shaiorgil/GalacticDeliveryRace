@@ -8,7 +8,7 @@ namespace GalacticDeliveryRace.DataAccessLayer.InMemoryRepo
     public class InMemoryFleet
     {
         private int _routeId = 0;
-        public long GetNextRouteId()
+        internal long GetNextRouteId()
         {
             return _routeId++;
         }
