@@ -15,14 +15,16 @@ namespace GalacticDeliveryRace
         private readonly IDriverService _drivers;
         private readonly IVehicleService _vehicles;
         private readonly IRouteService _routes;
-        private readonly ITripEventService _tripEvents;
+        // private readonly ITripEventService _tripEvents;
+        private readonly ITripService _trips;
 
-        public OperatorMenus(IDriverService drivers, IVehicleService vehicles, IRouteService routes, ITripEventService tripEvents)
+        public OperatorMenus(IDriverService drivers, IVehicleService vehicles, IRouteService routes, ITripService trips)
         {
             _drivers = drivers;
             _vehicles = vehicles;
             _routes = routes;
-            _tripEvents = tripEvents;
+            //_tripEvents = tripEvents;
+            _trips = trips;
         }
 
         public void ExecuteMenu()
@@ -56,7 +58,7 @@ namespace GalacticDeliveryRace
                         RouteManagementMenu();
                         break;
                     case 4:
-                        // EntityManagementMenu();
+                        TripManagementMenu();
                         break;
                     case 5:
                         break;
@@ -66,6 +68,91 @@ namespace GalacticDeliveryRace
                     default:
                         break;
                 }
+            }
+        }
+
+        private void TripManagementMenu()
+        {
+
+            Console.WriteLine("(1) Add a trip");
+            Console.WriteLine("(2) Update a trip");
+            Console.WriteLine("(3) Remove a trip");
+            Console.WriteLine("(4) Show all trips");
+            Console.WriteLine("(0) Return to previous menu");
+
+            Console.WriteLine("Please select a number from the options above");
+            int num = GetIntFromUser();
+
+            try
+            {
+                switch (num)
+                {
+                    case 1:
+                        Console.WriteLine("Select route id for the trip");
+                        var route = GetRouteFromUser();
+                        Console.WriteLine("Select vehicle id for the trip");
+                        var vehicle = GetVehicleFromUser();
+                        Console.WriteLine("Select driver id for the trip");
+                        var driver = GetDriverFromUser();
+                        var trip = new Trip(route.Id, driver.DriverId, vehicle.VehicleId);
+
+                        if (_trips.AddTrip(trip))
+                            PrintResult($"Trip created: \nRoute: {route.Id}\nDriver: {driver.DriverId}\nVehicle: {vehicle.VehicleId}", ConsoleColor.Green);
+                        else
+                            PrintResult($"Failed to add Trip", ConsoleColor.Red);
+                        break;
+                    case 2:
+                        //Console.WriteLine("Which route Id to update?");
+
+                        //var routes = _routes.GetAllRoutes().ToList();
+                        //foreach (var r in routes)
+                        //    Console.WriteLine($"\tRoute Id: {r.Id}, Route name: {r.Name}");
+
+                        //var id = GetLongFromUser();
+                        //route = routes.First(x => x.Id == id);
+                        //if (route == null)
+                        //{
+                        //    Console.WriteLine($"Error: Route {id} not found");
+                        //    return;
+                        //}
+
+                        //route = FillRouteDataFromUser(route);
+
+                        //if (_routes.UpdateRoute(route))
+                        //    PrintResult($"Route {id}, updated sucessfully", ConsoleColor.Green);
+                        //else
+                        //    PrintResult($"Failed to update route with id {id}. Make sure the route had already been added, and validate id details", ConsoleColor.Red);
+                        break;
+                    case 3:
+                        //Console.WriteLine("Route Id to remove?");
+                        //foreach (var r in _routes.GetAllRoutes().ToList())
+                        //    Console.WriteLine($"\tRoute Id: {r.Id}, Route name: {r.Name}");
+
+                        //id = GetLongFromUser();
+                        //route = _routes.RemoveRoute(id);
+                        //if (route != null)
+                        //    PrintResult($"Route {route.Name} id {id} sucessfully removed", ConsoleColor.Green);
+                        //else
+                        //    PrintResult($"Failed to remove route with id {id}, id doesn't exist. Make sure the route had already been added, and validate id details", ConsoleColor.Red);
+                        break;
+                    case 4:
+                        //routes = _routes.GetAllRoutes().ToList();
+                        //foreach (var r in routes)
+                        //    Console.WriteLine($"\tRoute: {r.Name}\n\tRouteId: {r.Id} \n\tOrigin: {r.Origin}\n\tDestination: {r.Destination}\n\tCheckpoints: {string.Join(", ", r.Checkpoints.Select(x => x.Name))}\n");
+                        break;
+                    case 0:
+                        Console.Clear();
+                        return;
+                    default:
+                        break;
+                }
+                Console.WriteLine("\n\nHit Enter to proceed to main menu");
+                Console.ReadLine();
+                Console.Clear();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error occurd {ex.Message}\nReturning to Main Menu");
             }
         }
 
@@ -87,53 +174,49 @@ namespace GalacticDeliveryRace
                 {
                     case 1:
                         var route = FillRouteDataFromUser(null);
-                        if (_routes.AddRoute(route!))
-                            PrintResult($"Route {route!.Name} created: \nOrigin: {route.Origin}\nDestination: {route.Destination}\nCheckpoints: {string.Join(", ", route.Checkpoints.Select(x => x.Name))}", ConsoleColor.Green);
+                        if (_routes.AddRoute(route))
+                            PrintResult($"Route {route.Name} created: \nOrigin: {route.Origin}\nDestination: {route.Destination}\nCheckpoints: {string.Join(", ", route.Checkpoints.Select(x => x.Name))}", ConsoleColor.Green);
                         else
                             PrintResult($"Failed to add route {route!.Name}", ConsoleColor.Red);
                         break;
+
                     case 2:
                         Console.WriteLine("Which route Id to update?");
 
-                        var routes = _routes.GetAllRoutes().ToList();
-                        foreach (var r in routes)
-                            Console.WriteLine($"\tRoute Id: {r.Id}, Route name: {r.Name}");
-
-                        var id = GetLongFromUser();
-                        route = routes.First(x => x.Id == id);
+                        route = GetRouteFromUser();
                         if (route == null)
-                        {
-                            Console.WriteLine($"Error: Route {id} not found");
                             return;
-                        }
 
                         route = FillRouteDataFromUser(route);
 
                         if (_routes.UpdateRoute(route))
-                            PrintResult($"Route {id}, updated sucessfully", ConsoleColor.Green);
+                            PrintResult($"Route {route.Id}, updated sucessfully", ConsoleColor.Green);
                         else
-                            PrintResult($"Failed to update route with id {id}. Make sure the route had already been added, and validate id details", ConsoleColor.Red);
+                            PrintResult($"Failed to update route with id {route.Id}. Make sure the route had already been added, and validate id details", ConsoleColor.Red);
                         break;
+
                     case 3:
                         Console.WriteLine("Route Id to remove?");
-                        foreach (var r in _routes.GetAllRoutes().ToList())
-                            Console.WriteLine($"\tRoute Id: {r.Id}, Route name: {r.Name}");
-
-                        id = GetLongFromUser();
-                        route = _routes.RemoveRoute(id);
+                        route = GetRouteFromUser();
+                        if (route == null)
+                            return;
+                        route = _routes.RemoveRoute(route.Id);
                         if (route != null)
-                            PrintResult($"Route {route.Name} id {id} sucessfully removed", ConsoleColor.Green);
+                            PrintResult($"Route {route.Name} id {route.Id} sucessfully removed", ConsoleColor.Green);
                         else
-                            PrintResult($"Failed to remove route with id {id}, id doesn't exist. Make sure the route had already been added, and validate id details", ConsoleColor.Red);
+                            PrintResult($"Failed to remove route, id doesn't exist. Make sure the route had already been added, and validate id details", ConsoleColor.Red);
                         break;
+
                     case 4:
-                        routes = _routes.GetAllRoutes().ToList();
+                        var routes = _routes.GetAllRoutes().ToList();
                         foreach (var r in routes)
                             Console.WriteLine($"\tRoute: {r.Name}\n\tRouteId: {r.Id} \n\tOrigin: {r.Origin}\n\tDestination: {r.Destination}\n\tCheckpoints: {string.Join(", ", r.Checkpoints.Select(x => x.Name))}\n");
                         break;
+
                     case 0:
                         Console.Clear();
                         return;
+
                     default:
                         break;
                 }
@@ -145,6 +228,42 @@ namespace GalacticDeliveryRace
             {
                 Console.WriteLine($"Error occurd {ex.Message}\nReturning to Main Menu");
             }
+        }
+
+        private Driver GetDriverFromUser()
+        {
+            var drivers = _drivers.GetAllDrivers().ToList();
+            foreach (var d in drivers)
+                Console.WriteLine($"\tDriver id: {d.DriverId}, Driver name: {d.Name}");
+
+            var id = GetLongFromUser();
+            var driver = drivers.First(x => x.DriverId == id);
+
+            return driver;
+        }
+
+        private Vehicle GetVehicleFromUser()
+        {
+            var vehicles = _vehicles.GetAllVehicles().ToList();
+            foreach (var v in vehicles)
+                Console.WriteLine($"\tVehicle id: {v.VehicleId}, Vehicle type: {v.Type}");
+
+            var id = GetLongFromUser();
+            var vehicle = vehicles.First(x => x.VehicleId == id);
+
+            return vehicle;
+        }
+
+        private Route GetRouteFromUser()
+        {
+            var routes = _routes.GetAllRoutes().ToList();
+            foreach (var r in routes)
+                Console.WriteLine($"\tRoute Id: {r.Id}, Route name: {r.Name}");
+
+            var id = GetLongFromUser();
+            var route = routes.First(x => x.Id == id);
+
+            return route;
         }
 
         private static Route FillRouteDataFromUser(Route? route)
