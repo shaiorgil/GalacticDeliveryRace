@@ -8,13 +8,13 @@ namespace GalacticDeliveryRace.DataAccessLayer.Entities
     public class Route
     {
         public long Id { get; internal set; }
-        public string Name { get; }
-        public string Origin { get; }
-        public string Destination { get; }
+        public string Name { get; set; }
+        public string Origin { get; set; }
+        public string Destination { get; set; }
 
-        public IReadOnlyList<Checkpoint> Checkpoints { get; }
+        public IEnumerable<Checkpoint> Checkpoints { get; set; }
 
-        public Route(string name, string origin, string destination, IReadOnlyList<Checkpoint> checkpoints)
+        public Route(string name, string origin, string destination, IEnumerable<Checkpoint> checkpoints)
         {
             Origin = origin;
             Destination = destination;

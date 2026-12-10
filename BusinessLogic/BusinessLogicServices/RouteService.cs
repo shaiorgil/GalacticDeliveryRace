@@ -34,7 +34,15 @@ namespace BusinessLogic.BusinessLogicServices
 
         public bool UpdateRoute(Route route)
         {
-            throw new NotImplementedException();
+            if (_routeRepo.UpdateRoute(route))
+            {
+                return true;
+            }
+            else
+            {
+                DalHelper.Log($"Failed to update route with id {route.Id}. Route doesn't exist");
+                return false;
+            }
         }
     }
 }

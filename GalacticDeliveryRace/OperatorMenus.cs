@@ -86,45 +86,50 @@ namespace GalacticDeliveryRace
                 switch (num)
                 {
                     case 1:
-                        Console.WriteLine("Route name?");
-                        var name = GetStringFromUser();
-                        Console.WriteLine("Route origin? (free text)");
-                        var origin = GetStringFromUser();
-                        Console.WriteLine("Route destination? (free text)");
-                        var destination = GetStringFromUser();
-                        var checkpoints = GetCheckpointsFromUser();
-
-                        if (_routes.AddRoute(new Route(name, origin, destination, checkpoints)))
-                            PrintResult($"Route {name} created: \nOrigin: {origin}\nDestination: {destination}\nCheckpoints: {string.Join(", ", checkpoints.Select(x => x.Name))}", ConsoleColor.Green);
+                        var route = FillRouteDataFromUser(null);
+                        if (_routes.AddRoute(route!))
+                            PrintResult($"Route {route!.Name} created: \nOrigin: {route.Origin}\nDestination: {route.Destination}\nCheckpoints: {string.Join(", ", route.Checkpoints.Select(x => x.Name))}", ConsoleColor.Green);
                         else
-                            PrintResult($"Failed to add route {name}", ConsoleColor.Red);
+                            PrintResult($"Failed to add route {route!.Name}", ConsoleColor.Red);
                         break;
                     case 2:
-                        //Console.WriteLine("Vehicle Id to update?");
-                        //id = GetLongFromUser();
-                        //Console.WriteLine("Vehicle type to set?");
-                        //type = SelectFromVehicleTypes();
-                        //if (_vehicles.UpdateVehicle(new Vehicle(id, type)))
-                        //    PrintResult($"Vehicle {id}, updated sucessfully", ConsoleColor.Green);
-                        //else
-                        //    PrintResult($"Failed to update vehicle with id {id}. Make sure the vehicle had already been added, and validate id details", ConsoleColor.Red);
+                        Console.WriteLine("Which route Id to update?");
+
+                        var routes = _routes.GetAllRoutes().ToList();
+                        foreach (var r in routes)
+                            Console.WriteLine($"\tRoute Id: {r.Id}, Route name: {r.Name}");
+
+                        var id = GetLongFromUser();
+                        route = routes.First(x => x.Id == id);
+                        if (route == null)
+                        {
+                            Console.WriteLine($"Error: Route {id} not found");
+                            return;
+                        }
+
+                        route = FillRouteDataFromUser(route);
+
+                        if (_routes.UpdateRoute(route))
+                            PrintResult($"Route {id}, updated sucessfully", ConsoleColor.Green);
+                        else
+                            PrintResult($"Failed to update route with id {id}. Make sure the route had already been added, and validate id details", ConsoleColor.Red);
                         break;
                     case 3:
                         Console.WriteLine("Route Id to remove?");
-                        foreach (var r in _routes.GetAllRoutes())
+                        foreach (var r in _routes.GetAllRoutes().ToList())
                             Console.WriteLine($"\tRoute Id: {r.Id}, Route name: {r.Name}");
 
-                        long id = GetLongFromUser();
-                        var route = _routes.RemoveRoute(id);
+                        id = GetLongFromUser();
+                        route = _routes.RemoveRoute(id);
                         if (route != null)
                             PrintResult($"Route {route.Name} id {id} sucessfully removed", ConsoleColor.Green);
                         else
                             PrintResult($"Failed to remove route with id {id}, id doesn't exist. Make sure the route had already been added, and validate id details", ConsoleColor.Red);
                         break;
                     case 4:
-                        var routes = _routes.GetAllRoutes();
+                        routes = _routes.GetAllRoutes().ToList();
                         foreach (var r in routes)
-                            Console.WriteLine($"\tRoute {r.Name}: \n\tRouteId: {r.Id} \n\tOrigin: {r.Origin}\n\tDestination: {r.Destination}\n\tCheckpoints: {string.Join(", ", r.Checkpoints.Select(x => x.Name))}\n");
+                            Console.WriteLine($"\tRoute: {r.Name}\n\tRouteId: {r.Id} \n\tOrigin: {r.Origin}\n\tDestination: {r.Destination}\n\tCheckpoints: {string.Join(", ", r.Checkpoints.Select(x => x.Name))}\n");
                         break;
                     case 0:
                         Console.Clear();
@@ -142,7 +147,26 @@ namespace GalacticDeliveryRace
             }
         }
 
-        private static List<Checkpoint> GetCheckpointsFromUser()
+        private static Route FillRouteDataFromUser(Route? route)
+        {
+            Console.WriteLine("Route name?");
+            var name = GetStringFromUser();
+            Console.WriteLine("Route origin? (free text)");
+            var origin = GetStringFromUser();
+            Console.WriteLine("Route destination? (free text)");
+            var destination = GetStringFromUser();
+            var checkpoints = GetCheckpointsFromUser();
+            if (route == null)
+                return new Route(name, origin, destination, checkpoints);
+
+            route.Name = name;
+            route.Origin = origin;
+            route.Destination = destination;
+            route.Checkpoints = checkpoints;
+            return route;
+        }
+
+        private static IEnumerable<Checkpoint> GetCheckpointsFromUser()
         {
             Console.WriteLine("How many checkpoints?");
             var numOfCheckpoints = GetIntFromUser();

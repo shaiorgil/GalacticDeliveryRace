@@ -33,7 +33,18 @@ namespace GalacticDeliveryRace.DataAccessLayer.InMemoryRepo
 
         public bool UpdateRoute(Route route)
         {
-            throw new NotImplementedException();
+            if (_fleet.Routes.ContainsKey(route.Id))
+            {
+                _fleet.Routes[route.Id].Name = route.Name;
+                _fleet.Routes[route.Id].Origin = route.Origin;
+                _fleet.Routes[route.Id].Destination= route.Destination;
+                _fleet.Routes[route.Id].Checkpoints= route.Checkpoints;
+                return true;
+            }
+            else
+            {
+                return false;
+            }
         }
     }
 }
