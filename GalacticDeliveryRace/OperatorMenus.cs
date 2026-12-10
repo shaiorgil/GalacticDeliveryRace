@@ -89,7 +89,6 @@ namespace GalacticDeliveryRace
                 {
                     case 1:
                         Console.WriteLine("Vehicle type to add?");
-                        List<VehicleType> types;
                         var type = SelectFromVehicleTypes();
                         Console.WriteLine("Vehicle id to add?");
                         long id = GetLongFromUser();
@@ -102,7 +101,7 @@ namespace GalacticDeliveryRace
                     case 2:
                         Console.WriteLine("Vehicle Id to update?");
                         id = GetLongFromUser();
-                        Console.WriteLine("Vehicle type to chnage to?");
+                        Console.WriteLine("Vehicle type to set?");
                         type = SelectFromVehicleTypes();
                         if (_vehicles.UpdateVehicle(new Vehicle(id, type)))
                             PrintResult($"Vehicle {id}, updated sucessfully", ConsoleColor.Green);
@@ -112,8 +111,7 @@ namespace GalacticDeliveryRace
                     case 3:
                         Console.WriteLine("Vehicle Id to remove?");
                         id = GetLongFromUser();
-                        var vehicle = _vehicles.RemoveVehicle(id);
-                        if (vehicle)
+                        if (_vehicles.RemoveVehicle(id))
                             PrintResult($"Vehicle id {id} sucessfully removed", ConsoleColor.Green);
                         else
                             PrintResult($"Failed to remove vehicle with id {id}, id doesn't exist. Make sure the vehicle had already been added, and validate id details", ConsoleColor.Red);
@@ -124,11 +122,12 @@ namespace GalacticDeliveryRace
                             Console.WriteLine($"\tId: {v.VehicleId}, Vehicle Type: {v.Type.TypeName} ");
                         break;
                     case 0:
+                        Console.Clear();
                         return;
                     default:
                         break;
                 }
-                Console.WriteLine("\n\nHit Enter for main menu");
+                Console.WriteLine("\n\nHit Enter to proceed to main menu");
                 Console.ReadLine();
                 Console.Clear();
             }
@@ -200,6 +199,7 @@ namespace GalacticDeliveryRace
                             Console.WriteLine($"\tId: {d.DriverId}, Driver Name: {d.Name} ");
                         break;
                     case 0:
+                        Console.Clear();
                         return;
                     default:
                         break;

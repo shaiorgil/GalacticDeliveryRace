@@ -46,7 +46,7 @@ namespace BusinessLogic.BusinessLogicServices
             return _driverRepo.GetAllDrivers();
         }
 
-        public Driver Remove(long id)
+        public Driver? Remove(long id)
         {
             var driver = _driverRepo.Remove(id);
             if (driver == null)

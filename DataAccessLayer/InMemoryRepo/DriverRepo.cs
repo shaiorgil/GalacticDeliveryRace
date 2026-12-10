@@ -1,9 +1,5 @@
-﻿using DataAccessLayer;
-using GalacticDeliveryRace.DataAccessLayer.Entities;
+﻿using GalacticDeliveryRace.DataAccessLayer.Entities;
 using GalacticDeliveryRace.DataAccessLayer.RepoInterfaces;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace GalacticDeliveryRace.DataAccessLayer.InMemoryRepo
 {
@@ -17,75 +13,31 @@ namespace GalacticDeliveryRace.DataAccessLayer.InMemoryRepo
 
         public bool Add(Driver driver)
         {
-            try
-            {
                 return _fleet.Drivers.TryAdd(driver.DriverId, driver);
-            }
-            catch (Exception e)
-            {
-                RepoHelper.Log($"Error adding driver {driver.Name}. Details: {e.Message}");
-                return false;
-            }
         }
 
         public bool Update(Driver driver)
         {
-            try
-            {
                 if (_fleet.Drivers.ContainsKey(driver.DriverId))
                 {
-                    _fleet.Drivers[driver.DriverId].Name = driver.Name; //not "logging" success to keep console\log clean
+                    _fleet.Drivers[driver.DriverId].Name = driver.Name;
                     return true;
                 }
                 else
                 {
-                    RepoHelper.Log($"Driver with id {driver.DriverId} doesn't exist");
                     return false;
                 }
-
-            }
-            catch (Exception e)
-            {
-                RepoHelper.Log($"Error updating driver {driver.Name}. Details: {e.Message}");
-                return false;
-            }
         }
 
         public IEnumerable<Driver> GetAllDrivers()
         {
-            try
-            {
-                return _fleet.Drivers.Values;
-            }
-            catch
-            {
-                RepoHelper.Log("Failed to get all drivers");
-                return Enumerable.Empty<Driver>();
-            }
+            return _fleet.Drivers.Values;
         }
 
-        public Driver Remove(long id)
+        public Driver? Remove(long id)
         {
-            try
-            {
-                Driver driver;
-                if (_fleet.Drivers.ContainsKey(id))         //not "logging" success to keep console\log clean
-                {
-                    driver = _fleet.Drivers[id];
-                    _fleet.Drivers.Remove(id);
-                    return driver;
-                }
-                else
-                {
-                    RepoHelper.Log($"Failed to remove. Driver with id {id} doesn't exist");
-                }
-                return null;
-            }
-            catch (Exception e)
-            {
-                RepoHelper.Log($"Error removing driver {id}. Details: {e.Message}");
-                return null;
-            }
+            _fleet.Drivers.Remove(id, out var driver);
+            return driver;
         }
     }
 }
