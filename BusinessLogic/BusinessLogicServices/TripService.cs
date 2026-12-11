@@ -1,10 +1,7 @@
 ﻿using BusinessLogic.BusinessLogicInterfaces;
 using BusinessLogic.Dtos;
-using GalacticDeliveryRace.DataAccessLayer.Entities;
+using Common.Entities;
 using GalacticDeliveryRace.DataAccessLayer.RepoInterfaces;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace BusinessLogic.BusinessLogicServices
 {

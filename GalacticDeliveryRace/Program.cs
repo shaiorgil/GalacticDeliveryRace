@@ -22,8 +22,6 @@ namespace GalacticDeliveryRace
                 services.AddSingleton<IRouteRepo, RouteRepo>();
                 services.AddSingleton<ITripRepo, TripRepo>();
                 services.AddSingleton<ITripService, TripService>();
-                //    services.AddSingleton<ITripEventRepo, TripEventRepo>();
-                //    services.AddSingleton<ITripEventService, TripEventService>();
                 services.AddSingleton<IRouteService, RouteService>();
                 services.AddSingleton<IVehicleService, VehicleService>();
                 services.AddSingleton<IDriverService, DriverService>();

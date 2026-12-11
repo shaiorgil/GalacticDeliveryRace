@@ -1,13 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace GalacticDeliveryRace.DataAccessLayer.Entities
+﻿namespace Common.Entities
 {
 
     public class Route
     {
-        public long Id { get; internal set; }
+        public long Id { get; set; }
         public string Name { get; set; }
         public string Origin { get; set; }
         public string Destination { get; set; }

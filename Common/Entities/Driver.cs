@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace GalacticDeliveryRace.DataAccessLayer.Entities
+﻿namespace Common.Entities
 {
     public class Driver
     {
@@ -12,7 +8,6 @@ namespace GalacticDeliveryRace.DataAccessLayer.Entities
             Name = name;
         }
 
-        // assumption - ID shouldn't change
         public long DriverId { get; }
         public string Name { get; set; }
     }

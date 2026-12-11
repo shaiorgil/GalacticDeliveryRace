@@ -1,14 +1,5 @@
 ﻿using BusinessLogic.BusinessLogicInterfaces;
-using BusinessLogic.Dtos;
-using GalacticDeliveryRace.DataAccessLayer.Entities;
-using GalacticDeliveryRace.DataAccessLayer.InMemoryRepo;
-using GalacticDeliveryRace.DataAccessLayer.RepoInterfaces;
-using System;
-using System.Collections.Generic;
-using System.IO.Pipes;
-using System.Net.NetworkInformation;
-using System.Text;
-using System.Xml.Linq;
+using Common.Entities;
 
 namespace GalacticDeliveryRace
 {
@@ -111,17 +102,17 @@ namespace GalacticDeliveryRace
 
                         Console.WriteLine("Choose an event type to add: ");
                         for (var i = 0; i < 6; i++)
-                            Console.WriteLine($"({i}) {(GalacticEvents)i} ");
+                            Console.WriteLine($"({i}) {(GalacticEventsEnum)i} ");
 
                         var userSelection = GetIntFromUser();
                         string description = string.Empty;
-                        if (userSelection == (int)GalacticEvents.Unexpected || userSelection == (int)GalacticEvents.ErrorOccured)
+                        if (userSelection == (int)GalacticEventsEnum.Unexpected || userSelection == (int)GalacticEventsEnum.ErrorOccured)
                         {
                             Console.WriteLine("Provide additional details (free text)");
                             description = GetStringFromUser();
                         }
 
-                        if (_trips.AddTripEvent(tripId, new TripEvent(description, DateTime.UtcNow, (GalacticEvents)userSelection)))
+                        if (_trips.AddTripEvent(tripId, new TripEvent(description, DateTime.UtcNow, (GalacticEventsEnum)userSelection)))
                             PrintResult($"Event sucessfully added", ConsoleColor.Green);
                         else
                             PrintResult($"Failed to add event", ConsoleColor.Red);

@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace BusinessLogic.BusinessLogicServices
+﻿namespace BusinessLogic.BusinessLogicServices
 {
     public static class LogHelper
     {

@@ -1,4 +1,4 @@
-﻿using GalacticDeliveryRace.DataAccessLayer.Entities;
+﻿using Common.Entities;
 using GalacticDeliveryRace.DataAccessLayer.RepoInterfaces;
 
 namespace GalacticDeliveryRace.DataAccessLayer.InMemoryRepo

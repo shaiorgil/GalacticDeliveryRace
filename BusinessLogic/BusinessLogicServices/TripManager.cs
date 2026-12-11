@@ -1,10 +1,6 @@
-﻿using GalacticDeliveryRace.DataAccessLayer.Entities;
-using GalacticDeliveryRace.DataAccessLayer.InMemoryRepo;
+﻿using Common.Entities;
 using GalacticDeliveryRace.DataAccessLayer.RepoInterfaces;
-using System;
 using System.Collections.Concurrent;
-using System.Collections.Generic;
-using System.Text;
 
 namespace BusinessLogic.BusinessLogicServices
 {
@@ -62,30 +58,30 @@ namespace BusinessLogic.BusinessLogicServices
                 var route = _routesRepo.GetRouteById(trip.RouteId);
                 if (route == null)
                 {
-                    _tripRepo.AddTripEvent(trip.TripId, new TripEvent($"No routes for trip id {trip.TripId}", DateTime.UtcNow, GalacticEvents.ErrorOccured));
+                    _tripRepo.AddTripEvent(trip.TripId, new TripEvent($"No routes for trip id {trip.TripId}", DateTime.UtcNow, GalacticEventsEnum.ErrorOccured));
                     return;
                 }
 
-                _tripRepo.AddTripEvent(trip.TripId, new TripEvent($"Trip started from: {route.Origin}", DateTime.UtcNow, GalacticEvents.RouteStarted));
+                _tripRepo.AddTripEvent(trip.TripId, new TripEvent($"Trip started from: {route.Origin}", DateTime.UtcNow, GalacticEventsEnum.RouteStarted));
                 await Task.Delay(TimeSpan.FromSeconds(_durationToNextDestSec), ct);
 
                 foreach (var checkPoint in route.Checkpoints)
                 {
-                    _tripRepo.AddTripEvent(trip.TripId, new TripEvent($"Checkpoint {checkPoint.Name} reached", DateTime.UtcNow, GalacticEvents.CheckpointReached));
+                    _tripRepo.AddTripEvent(trip.TripId, new TripEvent($"Checkpoint {checkPoint.Name} reached", DateTime.UtcNow, GalacticEventsEnum.CheckpointReached));
                     await Task.Delay(TimeSpan.FromSeconds(_durationToNextDestSec), ct);
                 }
 
-                _tripRepo.AddTripEvent(trip.TripId, new TripEvent($"Trip finished at: {route.Destination}", DateTime.UtcNow, GalacticEvents.RouteCompleted));
+                _tripRepo.AddTripEvent(trip.TripId, new TripEvent($"Trip finished at: {route.Destination}", DateTime.UtcNow, GalacticEventsEnum.RouteCompleted));
             }
             catch (OperationCanceledException)
             {
                 LogHelper.Log("Trip was canceled");
-                _tripRepo.AddTripEvent(trip.TripId, new TripEvent($"Trip id {trip.TripId} was canceled", DateTime.UtcNow, GalacticEvents.TripCanceled));
+                _tripRepo.AddTripEvent(trip.TripId, new TripEvent($"Trip id {trip.TripId} was canceled", DateTime.UtcNow, GalacticEventsEnum.TripCanceled));
             }
             catch (Exception e)
             {
                 LogHelper.Log("An error has occured with trip");
-                _tripRepo.AddTripEvent(trip.TripId, new TripEvent($"Trip id {trip.TripId} had an issue {e.Message}", DateTime.UtcNow, GalacticEvents.ErrorOccured));
+                _tripRepo.AddTripEvent(trip.TripId, new TripEvent($"Trip id {trip.TripId} had an issue {e.Message}", DateTime.UtcNow, GalacticEventsEnum.ErrorOccured));
             }
         }
     }

@@ -1,24 +1,8 @@
-﻿using GalacticDeliveryRace.DataAccessLayer.Entities;
-using System;
+﻿using Common.Entities;
 using System.Collections.Concurrent;
-using System.Collections.Generic;
-using System.Text;
 
 namespace GalacticDeliveryRace.DataAccessLayer.InMemoryRepo
 {
-    public enum GalacticEvents
-    {
-        AsteroidField,
-        CosmicStorm,
-        EmergencyManintenance,
-        NewZealandCrewBreak,
-        Unexpected,
-        ErrorOccured,
-        RouteStarted,
-        RouteCompleted,
-        CheckpointReached,
-        TripCanceled
-    }
 
 
     public class InMemoryFleet

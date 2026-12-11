@@ -1,7 +1,4 @@
-﻿using GalacticDeliveryRace.DataAccessLayer.Entities;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Common.Entities;
 
 namespace BusinessLogic.BusinessLogicInterfaces
 {

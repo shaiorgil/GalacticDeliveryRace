@@ -1,6 +1,5 @@
 ﻿using BusinessLogic.BusinessLogicInterfaces;
-using GalacticDeliveryRace.DataAccessLayer.Entities;
-using GalacticDeliveryRace.DataAccessLayer.InMemoryRepo;
+using Common.Entities;
 using GalacticDeliveryRace.DataAccessLayer.RepoInterfaces;
 
 namespace BusinessLogic.BusinessLogicServices

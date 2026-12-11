@@ -1,10 +1,5 @@
-﻿using GalacticDeliveryRace.DataAccessLayer.Entities;
+﻿using Common.Entities;
 using GalacticDeliveryRace.DataAccessLayer.RepoInterfaces;
-using System;
-using System.Collections.Generic;
-using System.Reflection.Metadata.Ecma335;
-using System.Text;
-
 namespace GalacticDeliveryRace.DataAccessLayer.InMemoryRepo
 {
     public class TripRepo : ITripRepo

@@ -1,4 +1,4 @@
-﻿namespace GalacticDeliveryRace.DataAccessLayer.Entities
+﻿namespace Common.Entities
 {
     public class VehicleType
     {
