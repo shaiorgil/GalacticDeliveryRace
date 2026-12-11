@@ -8,12 +8,18 @@ namespace GalacticDeliveryRace.DataAccessLayer.InMemoryRepo
 {
     public enum GalacticEvents
     {
+        AsteroidField,
+        CosmicStorm,
+        EmergencyManintenance,
+        NewZealandCrewBreak,
+        Unexpected,
+        ErrorOccured,
         RouteStarted,
         RouteCompleted,
         CheckpointReached,
-        RouteCanceled,
-        Unexpected
+        TripCanceled
     }
+
 
     public class InMemoryFleet
     {

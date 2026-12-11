@@ -62,7 +62,7 @@ namespace BusinessLogic.BusinessLogicServices
                 var route = _routesRepo.GetRouteById(trip.RouteId);
                 if (route == null)
                 {
-                    _tripRepo.AddTripEvent(trip.TripId, new TripEvent($"No routes for trip id {trip.TripId}", DateTime.UtcNow, GalacticEvents.Unexpected));
+                    _tripRepo.AddTripEvent(trip.TripId, new TripEvent($"No routes for trip id {trip.TripId}", DateTime.UtcNow, GalacticEvents.ErrorOccured));
                     return;
                 }
 
@@ -80,12 +80,12 @@ namespace BusinessLogic.BusinessLogicServices
             catch (OperationCanceledException)
             {
                 LogHelper.Log("Trip was canceled");
-                _tripRepo.AddTripEvent(trip.TripId, new TripEvent($"Trip id {trip.TripId} was canceled", DateTime.UtcNow, GalacticEvents.RouteCanceled));
+                _tripRepo.AddTripEvent(trip.TripId, new TripEvent($"Trip id {trip.TripId} was canceled", DateTime.UtcNow, GalacticEvents.TripCanceled));
             }
             catch (Exception e)
             {
                 LogHelper.Log("An error has occured with trip");
-                _tripRepo.AddTripEvent(trip.TripId, new TripEvent($"Trip id {trip.TripId} had an issue {e.Message}", DateTime.UtcNow, GalacticEvents.Unexpected));
+                _tripRepo.AddTripEvent(trip.TripId, new TripEvent($"Trip id {trip.TripId} had an issue {e.Message}", DateTime.UtcNow, GalacticEvents.ErrorOccured));
             }
         }
     }

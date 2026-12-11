@@ -72,7 +72,11 @@ namespace BusinessLogic.BusinessLogicServices
 
         public bool AddTripEvent(long tripId, TripEvent e)
         {
-            return _tripRepo.AddTripEvent(tripId, e);
+            var trip = _tripRepo.GetTripInfoById(tripId);
+            if (trip != null && !trip.IsActive)
+                return _tripRepo.AddTripEvent(tripId, e);
+
+            return false;
         }
 
         public bool CancelTrip(long id)

@@ -105,12 +105,23 @@ namespace GalacticDeliveryRace
 
                     case 2:
                         Console.WriteLine("Select trip id");
-                        PrintAllTrips();
-                        var tripId = GetLongFromUser();
-                        Console.WriteLine("Provide unexpected details (free text)");
-                        var description = GetStringFromUser();
+                        var tripId = PrintAllTrips();
+                        if (tripId == -1)
+                            return;
 
-                        if (_trips.AddTripEvent(tripId, new TripEvent(description, DateTime.UtcNow, GalacticEvents.Unexpected)))
+                        Console.WriteLine("Choose an event type to add: ");
+                        for (var i = 0; i < 6; i++)
+                            Console.WriteLine($"({i}) {(GalacticEvents)i} ");
+
+                        var userSelection = GetIntFromUser();
+                        string description = string.Empty;
+                        if (userSelection == (int)GalacticEvents.Unexpected || userSelection == (int)GalacticEvents.ErrorOccured)
+                        {
+                            Console.WriteLine("Provide additional details (free text)");
+                            description = GetStringFromUser();
+                        }
+
+                        if (_trips.AddTripEvent(tripId, new TripEvent(description, DateTime.UtcNow, (GalacticEvents)userSelection)))
                             PrintResult($"Event sucessfully added", ConsoleColor.Green);
                         else
                             PrintResult($"Failed to add event", ConsoleColor.Red);
@@ -118,8 +129,9 @@ namespace GalacticDeliveryRace
                     case 3:
 
                         Console.WriteLine("Select trip id");
-                        PrintAllTrips();
-                        tripId = GetLongFromUser();
+                        tripId = PrintAllTrips();
+                        if (tripId == -1)
+                            return;
 
                         if (_trips.CancelTrip(tripId))
                             PrintResult($"Trip sucessfully canceled", ConsoleColor.Green);
@@ -131,6 +143,13 @@ namespace GalacticDeliveryRace
                         PrintAllTrips();
                         break;
 
+                    case 5:
+                        //Console.WriteLine("Select trip id");
+                        //PrintAllTrips();
+                        //tripId = GetLongFromUser();
+
+
+                        break;
                     case 0:
                         Console.Clear();
                         return;
@@ -139,11 +158,14 @@ namespace GalacticDeliveryRace
                 }
                 Console.WriteLine("\n\nHit Enter to proceed to main menu");
                 Console.ReadLine();
-                Console.Clear();
             }
             catch (Exception ex)
             {
                 Console.WriteLine($"Error occurd {ex.Message}\nReturning to Main Menu");
+            }
+            finally
+            {
+                Console.Clear();
             }
         }
 
@@ -213,11 +235,14 @@ namespace GalacticDeliveryRace
                 }
                 Console.WriteLine("\n\nHit Enter to proceed to main menu");
                 Console.ReadLine();
-                Console.Clear();
             }
             catch (Exception ex)
             {
                 Console.WriteLine($"Error occurd {ex.Message}\nReturning to Main Menu");
+            }
+            finally
+            {
+                Console.Clear();
             }
         }
 
@@ -245,7 +270,7 @@ namespace GalacticDeliveryRace
             return vehicle;
         }
 
-        private void PrintAllTrips()
+        private long PrintAllTrips()
         {
             var trips = _trips.GetAllTrips().ToList();
 
@@ -253,6 +278,12 @@ namespace GalacticDeliveryRace
             foreach (var t in trips)
                 Console.WriteLine($"\tTrip Id: {t.TripId}, {(t.IsActive ? "Active" : "Not-Active")}, Origin: {t.Origin}, " +
                     $"Destination: {t.Destination}, {t.checkpointsAmount} checkpoints, Driver: {t.DriverName}, Vehicle: {t.VehicleId}, VehicleType: {t.VehicleType}");
+
+            if (trips.Count() == 0)
+                return -1;
+            
+            return GetLongFromUser();
+
         }
 
         private Route GetRouteFromUser()
@@ -386,9 +417,6 @@ namespace GalacticDeliveryRace
             Console.WriteLine("(3) Remove a driver");
             Console.WriteLine("(4) Show all drivers");
             Console.WriteLine("(0) Return to previous menu");
-            //Console.WriteLine("(7) Add a route");
-            //Console.WriteLine("(8) Update a route");
-            //Console.WriteLine("(9) Remove a route");
 
             Console.WriteLine("Please select a number from the options above");
             int num = GetIntFromUser();
@@ -439,11 +467,14 @@ namespace GalacticDeliveryRace
                 }
                 Console.WriteLine("\n\nHit Enter for main menu");
                 Console.ReadLine();
-                Console.Clear();
             }
             catch (Exception ex)
             {
                 Console.WriteLine($"Error occurd {ex.Message}\nReturning to Main Menu");
+            }
+            finally
+            {
+                Console.Clear();
             }
         }
 
