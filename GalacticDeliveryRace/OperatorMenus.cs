@@ -1,4 +1,5 @@
 ﻿using BusinessLogic.BusinessLogicInterfaces;
+using BusinessLogic.Dtos;
 using GalacticDeliveryRace.DataAccessLayer.Entities;
 using GalacticDeliveryRace.DataAccessLayer.InMemoryRepo;
 using GalacticDeliveryRace.DataAccessLayer.RepoInterfaces;
@@ -104,8 +105,8 @@ namespace GalacticDeliveryRace
 
                     case 2:
                         Console.WriteLine("Select trip id");
-                        var tripId = GetTripIdFromUser();
-
+                        PrintAllTrips();
+                        var tripId = GetLongFromUser();
                         Console.WriteLine("Provide unexpected details (free text)");
                         var description = GetStringFromUser();
 
@@ -117,7 +118,8 @@ namespace GalacticDeliveryRace
                     case 3:
 
                         Console.WriteLine("Select trip id");
-                        tripId = GetTripIdFromUser();
+                        PrintAllTrips();
+                        tripId = GetLongFromUser();
 
                         if (_trips.CancelTrip(tripId))
                             PrintResult($"Trip sucessfully canceled", ConsoleColor.Green);
@@ -126,10 +128,9 @@ namespace GalacticDeliveryRace
                         break;
 
                     case 4:
-                        //routes = _routes.GetAllRoutes().ToList();
-                        //foreach (var r in routes)
-                        //    Console.WriteLine($"\tRoute: {r.Name}\n\tRouteId: {r.Id} \n\tOrigin: {r.Origin}\n\tDestination: {r.Destination}\n\tCheckpoints: {string.Join(", ", r.Checkpoints.Select(x => x.Name))}\n");
+                        PrintAllTrips();
                         break;
+
                     case 0:
                         Console.Clear();
                         return;
@@ -244,7 +245,7 @@ namespace GalacticDeliveryRace
             return vehicle;
         }
 
-        private long GetTripIdFromUser()
+        private void PrintAllTrips()
         {
             var trips = _trips.GetAllTrips().ToList();
 
@@ -252,9 +253,6 @@ namespace GalacticDeliveryRace
             foreach (var t in trips)
                 Console.WriteLine($"\tTrip Id: {t.TripId}, {(t.IsActive ? "Active" : "Not-Active")}, Origin: {t.Origin}, " +
                     $"Destination: {t.Destination}, {t.checkpointsAmount} checkpoints, Driver: {t.DriverName}, Vehicle: {t.VehicleId}, VehicleType: {t.VehicleType}");
-
-            var id = GetLongFromUser();
-            return id;
         }
 
         private Route GetRouteFromUser()
