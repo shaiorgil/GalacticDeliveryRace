@@ -52,10 +52,5 @@ namespace GalacticDeliveryRace.DataAccessLayer.InMemoryRepo
         {
             throw new NotImplementedException(); //tryremove
         }
-
-        public bool Update(Trip trip)
-        {
-            throw new NotImplementedException();
-        }
     }
 }

@@ -45,7 +45,7 @@ namespace BusinessLogic.BusinessLogicServices
             var vehicles = _vehicleRepo.GetAllVehicles().ToDictionary(v => v.VehicleId);
             foreach (var trip in trips)
             {
-                tripsInfo.Add(new TripExpandedDetailsDto(trip.TripId, routes[trip.RouteId].Origin, routes[trip.RouteId].Destination, routes[trip.RouteId].Checkpoints.Count(),
+                tripsInfo.Add(new TripExpandedDetailsDto(trip.TripId, trip.IsActive, routes[trip.RouteId].Origin, routes[trip.RouteId].Destination, routes[trip.RouteId].Checkpoints.Count(),
                     drivers[trip.DriverId].Name, trip.VehicleId, vehicles[trip.VehicleId].Type.TypeName));
             }
             return tripsInfo;
@@ -70,14 +70,18 @@ namespace BusinessLogic.BusinessLogicServices
             throw new NotImplementedException();
         }
 
-        public bool Update(Trip trip)
-        {
-            throw new NotImplementedException();
-        }
-
         public bool AddTripEvent(long tripId, TripEvent e)
         {
             return _tripRepo.AddTripEvent(tripId, e);
+        }
+
+        public bool CancelTrip(long id)
+        {
+            var trip = _tripRepo.GetTripInfoById(id);
+            if (trip != null && !trip.IsActive)
+                return false;
+
+            return _tripManager.CancelTrip(id);
         }
     }
 }

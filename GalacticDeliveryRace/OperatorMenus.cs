@@ -16,7 +16,6 @@ namespace GalacticDeliveryRace
         private readonly IDriverService _drivers;
         private readonly IVehicleService _vehicles;
         private readonly IRouteService _routes;
-        // private readonly ITripEventService _tripEvents;
         private readonly ITripService _trips;
 
         public OperatorMenus(IDriverService drivers, IVehicleService vehicles, IRouteService routes, ITripService trips)
@@ -24,7 +23,6 @@ namespace GalacticDeliveryRace
             _drivers = drivers;
             _vehicles = vehicles;
             _routes = routes;
-            //_tripEvents = tripEvents;
             _trips = trips;
         }
 
@@ -78,7 +76,7 @@ namespace GalacticDeliveryRace
             Console.WriteLine("(1) Start a trip");
             Console.WriteLine("(2) Add an unexpected event to a trip");
             Console.WriteLine("(3) Stop (cancel) a trip");
-            Console.WriteLine("(4) Show all trips");
+            Console.WriteLine("(4) Show all (active and non-active) trips");
             Console.WriteLine("(5) Show a single trip summary");
             Console.WriteLine("(0) Return to previous menu");
 
@@ -103,9 +101,11 @@ namespace GalacticDeliveryRace
                         else
                             PrintResult($"Failed to add Trip", ConsoleColor.Red);
                         break;
+
                     case 2:
                         Console.WriteLine("Select trip id");
                         var tripId = GetTripIdFromUser();
+
                         Console.WriteLine("Provide unexpected details (free text)");
                         var description = GetStringFromUser();
 
@@ -115,17 +115,16 @@ namespace GalacticDeliveryRace
                             PrintResult($"Failed to add event", ConsoleColor.Red);
                         break;
                     case 3:
-                        //Console.WriteLine("Route Id to remove?");
-                        //foreach (var r in _routes.GetAllRoutes().ToList())
-                        //    Console.WriteLine($"\tRoute Id: {r.Id}, Route name: {r.Name}");
 
-                        //id = GetLongFromUser();
-                        //route = _routes.RemoveRoute(id);
-                        //if (route != null)
-                        //    PrintResult($"Route {route.Name} id {id} sucessfully removed", ConsoleColor.Green);
-                        //else
-                        //    PrintResult($"Failed to remove route with id {id}, id doesn't exist. Make sure the route had already been added, and validate id details", ConsoleColor.Red);
+                        Console.WriteLine("Select trip id");
+                        tripId = GetTripIdFromUser();
+
+                        if (_trips.CancelTrip(tripId))
+                            PrintResult($"Trip sucessfully canceled", ConsoleColor.Green);
+                        else
+                            PrintResult($"Failed to cancel trip", ConsoleColor.Red);
                         break;
+
                     case 4:
                         //routes = _routes.GetAllRoutes().ToList();
                         //foreach (var r in routes)
@@ -248,8 +247,11 @@ namespace GalacticDeliveryRace
         private long GetTripIdFromUser()
         {
             var trips = _trips.GetAllTrips().ToList();
+
+            Console.WriteLine("\tTrips:");
             foreach (var t in trips)
-                Console.WriteLine($"\tTrip Id: {t.TripId}, Origin: {t.Origin}, Destination: {t.Destination}, {t.checkpointsAmount} checkpoints, Driver: {t.DriverName}, Vehicle: {t.VehicleId}, VehicleType: {t.VehicleType}");
+                Console.WriteLine($"\tTrip Id: {t.TripId}, {(t.IsActive ? "Active" : "Not-Active")}, Origin: {t.Origin}, " +
+                    $"Destination: {t.Destination}, {t.checkpointsAmount} checkpoints, Driver: {t.DriverName}, Vehicle: {t.VehicleId}, VehicleType: {t.VehicleType}");
 
             var id = GetLongFromUser();
             return id;
