@@ -2,6 +2,7 @@
 using GalacticDeliveryRace.DataAccessLayer.RepoInterfaces;
 using System;
 using System.Collections.Generic;
+using System.Reflection.Metadata.Ecma335;
 using System.Text;
 
 namespace GalacticDeliveryRace.DataAccessLayer.InMemoryRepo
@@ -21,22 +22,30 @@ namespace GalacticDeliveryRace.DataAccessLayer.InMemoryRepo
             return _fleet.Trips.TryAdd(trip.TripId, trip);
         }
 
-        public void AddTripEvent(long tripId, TripEvent e)
+        public bool AddTripEvent(long tripId, TripEvent e)
         {
             if (!_fleet.Trips.TryGetValue(tripId, out var trip))
-            {
-                Console.WriteLine($"\t\t\t\t\t internal.... skipped event, tripid: {tripId}, event: {e.Details}, {e.TripEventType}");
-                return;
-            }
+                return false;
 
             e.Id = _fleet.GetNextTripEventId();
             trip.TripEvents.Enqueue(e);
-            Console.WriteLine($"\t\t\t\t\t internal.... Added event, tripid: {trip.TripId}, event: {e.Details}, {e.TripEventType}");
+            return true;
+        }
+
+        public void MarkNotActive(long tripId)
+        {
+            _fleet.Trips[tripId].IsActive = false;
         }
 
         public IEnumerable<Trip> GetAllTrips()
         {
-            throw new NotImplementedException();
+            return _fleet.Trips.Values;
+        }
+
+        public Trip? GetTripInfoById(long id)
+        {
+            _fleet.Trips.TryGetValue(id, out var trip);
+            return trip;
         }
 
         public Trip? Remove(long id)

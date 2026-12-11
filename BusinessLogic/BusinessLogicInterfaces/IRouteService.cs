@@ -8,6 +8,7 @@ namespace BusinessLogic.BusinessLogicInterfaces
     public interface IRouteService
     {
         IEnumerable<Route> GetAllRoutes();
+        Route GetRouteById(long routeId);
         bool AddRoute(Route route);
         bool UpdateRoute(Route route);
         Route? RemoveRoute(long id);

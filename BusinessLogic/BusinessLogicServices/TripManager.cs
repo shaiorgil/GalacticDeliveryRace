@@ -39,6 +39,7 @@ namespace BusinessLogic.BusinessLogicServices
                 if (!_activeTrips.TryRemove(trip.TripId, out var tuple))
                     throw new Exception($"Trip id {trip.TripId} already removed");
 
+                _tripRepo.MarkNotActive(trip.TripId);
                 tuple.Item2.Dispose();
             });
         }

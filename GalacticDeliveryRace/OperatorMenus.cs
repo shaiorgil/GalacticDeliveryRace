@@ -1,5 +1,6 @@
 ﻿using BusinessLogic.BusinessLogicInterfaces;
 using GalacticDeliveryRace.DataAccessLayer.Entities;
+using GalacticDeliveryRace.DataAccessLayer.InMemoryRepo;
 using GalacticDeliveryRace.DataAccessLayer.RepoInterfaces;
 using System;
 using System.Collections.Generic;
@@ -75,10 +76,10 @@ namespace GalacticDeliveryRace
         {
 
             Console.WriteLine("(1) Start a trip");
-            Console.WriteLine("(2) Add event to a trip");
-            Console.WriteLine("(3) Remove a trip");
-            Console.WriteLine("(4) Show trip summary");
-            Console.WriteLine("(5) Show all trips");
+            Console.WriteLine("(2) Add an unexpected event to a trip");
+            Console.WriteLine("(3) Stop (cancel) a trip");
+            Console.WriteLine("(4) Show all trips");
+            Console.WriteLine("(5) Show a single trip summary");
             Console.WriteLine("(0) Return to previous menu");
 
             Console.WriteLine("Please select a number from the options above");
@@ -103,16 +104,15 @@ namespace GalacticDeliveryRace
                             PrintResult($"Failed to add Trip", ConsoleColor.Red);
                         break;
                     case 2:
-                       
+                        Console.WriteLine("Select trip id");
+                        var tripId = GetTripIdFromUser();
+                        Console.WriteLine("Provide unexpected details (free text)");
+                        var description = GetStringFromUser();
 
-
-
-
-
-                        //if (_routes.UpdateRoute(route))
-                        //    PrintResult($"Route {id}, updated sucessfully", ConsoleColor.Green);
-                        //else
-                        //    PrintResult($"Failed to update route with id {id}. Make sure the route had already been added, and validate id details", ConsoleColor.Red);
+                        if (_trips.AddTripEvent(tripId, new TripEvent(description, DateTime.UtcNow, GalacticEvents.Unexpected)))
+                            PrintResult($"Event sucessfully added", ConsoleColor.Green);
+                        else
+                            PrintResult($"Failed to add event", ConsoleColor.Red);
                         break;
                     case 3:
                         //Console.WriteLine("Route Id to remove?");
@@ -237,12 +237,22 @@ namespace GalacticDeliveryRace
         {
             var vehicles = _vehicles.GetAllVehicles().ToList();
             foreach (var v in vehicles)
-                Console.WriteLine($"\tVehicle id: {v.VehicleId}, Vehicle type: {v.Type}");
+                Console.WriteLine($"\tVehicle id: {v.VehicleId}, Vehicle type: {v.Type.TypeName}");
 
             var id = GetLongFromUser();
             var vehicle = vehicles.First(x => x.VehicleId == id);
 
             return vehicle;
+        }
+
+        private long GetTripIdFromUser()
+        {
+            var trips = _trips.GetAllTrips().ToList();
+            foreach (var t in trips)
+                Console.WriteLine($"\tTrip Id: {t.TripId}, Origin: {t.Origin}, Destination: {t.Destination}, {t.checkpointsAmount} checkpoints, Driver: {t.DriverName}, Vehicle: {t.VehicleId}, VehicleType: {t.VehicleType}");
+
+            var id = GetLongFromUser();
+            return id;
         }
 
         private Route GetRouteFromUser()
@@ -349,11 +359,14 @@ namespace GalacticDeliveryRace
                 }
                 Console.WriteLine("\n\nHit Enter to proceed to main menu");
                 Console.ReadLine();
-                Console.Clear();
             }
             catch (Exception ex)
             {
                 Console.WriteLine($"Error occurd {ex.Message}\nReturning to Main Menu");
+            }
+            finally
+            {
+                Console.Clear();
             }
         }
 

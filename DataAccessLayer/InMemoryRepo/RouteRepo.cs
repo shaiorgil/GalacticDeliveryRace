@@ -25,9 +25,10 @@ namespace GalacticDeliveryRace.DataAccessLayer.InMemoryRepo
             return _fleet.Routes.Values;
         }
 
-        public Route GetRouteById(long id)
+        public Route? GetRouteById(long id)
         {
-            return _fleet.Routes[id]; ;
+            _fleet.Routes.TryGetValue(id, out var rout);
+            return rout;
         }
 
         public Route? RemoveRoute(long id)

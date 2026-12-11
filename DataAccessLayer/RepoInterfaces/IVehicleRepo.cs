@@ -9,6 +9,7 @@ namespace GalacticDeliveryRace.DataAccessLayer.RepoInterfaces
     {
         IEnumerable<VehicleType> GetAllVehicleTypes();
         IEnumerable<Vehicle> GetAllVehicles();
+        Vehicle? GetVehicleById(long id);
         bool AddVehicle(Vehicle vehicle);
         bool UpdateVehicle(Vehicle vehicle);
         Vehicle? RemoveVehicle(long id);

@@ -39,5 +39,11 @@ namespace GalacticDeliveryRace.DataAccessLayer.InMemoryRepo
             _fleet.Drivers.Remove(id, out var driver);
             return driver;
         }
+
+        public Driver? GetDriverById(long id)
+        {
+            _fleet.Drivers.TryGetValue(id, out var driver);
+            return driver;
+        }
     }
 }
