@@ -23,11 +23,6 @@ namespace BusinessLogic.BusinessLogicServices
             return _routeRepo.GetAllRoutes();       
         }
 
-        public Route GetRouteById(long id)
-        {
-            return _routeRepo.GetRouteById(id);
-        }
-
         public Route? RemoveRoute(long id)
         {
             var route = _routeRepo.RemoveRoute(id);
