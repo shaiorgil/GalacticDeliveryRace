@@ -74,10 +74,11 @@ namespace GalacticDeliveryRace
         private void TripManagementMenu()
         {
 
-            Console.WriteLine("(1) Add a trip");
-            Console.WriteLine("(2) Update a trip");
+            Console.WriteLine("(1) Start a trip");
+            Console.WriteLine("(2) Add event to a trip");
             Console.WriteLine("(3) Remove a trip");
-            Console.WriteLine("(4) Show all trips");
+            Console.WriteLine("(4) Show trip summary");
+            Console.WriteLine("(5) Show all trips");
             Console.WriteLine("(0) Return to previous menu");
 
             Console.WriteLine("Please select a number from the options above");
@@ -96,27 +97,17 @@ namespace GalacticDeliveryRace
                         var driver = GetDriverFromUser();
                         var trip = new Trip(route.Id, driver.DriverId, vehicle.VehicleId);
 
-                        if (_trips.AddTrip(trip))
+                        if (_trips.StartATrip(trip))
                             PrintResult($"Trip created: \nRoute: {route.Id}\nDriver: {driver.DriverId}\nVehicle: {vehicle.VehicleId}", ConsoleColor.Green);
                         else
                             PrintResult($"Failed to add Trip", ConsoleColor.Red);
                         break;
                     case 2:
-                        //Console.WriteLine("Which route Id to update?");
+                       
 
-                        //var routes = _routes.GetAllRoutes().ToList();
-                        //foreach (var r in routes)
-                        //    Console.WriteLine($"\tRoute Id: {r.Id}, Route name: {r.Name}");
 
-                        //var id = GetLongFromUser();
-                        //route = routes.First(x => x.Id == id);
-                        //if (route == null)
-                        //{
-                        //    Console.WriteLine($"Error: Route {id} not found");
-                        //    return;
-                        //}
 
-                        //route = FillRouteDataFromUser(route);
+
 
                         //if (_routes.UpdateRoute(route))
                         //    PrintResult($"Route {id}, updated sucessfully", ConsoleColor.Green);
@@ -275,6 +266,7 @@ namespace GalacticDeliveryRace
             Console.WriteLine("Route destination? (free text)");
             var destination = GetStringFromUser();
             var checkpoints = GetCheckpointsFromUser();
+
             if (route == null)
                 return new Route(name, origin, destination, checkpoints);
 

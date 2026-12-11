@@ -27,7 +27,7 @@ namespace BusinessLogic.BusinessLogicServices
         {
             var route = _routeRepo.RemoveRoute(id);
             if (route == null)
-                DalHelper.Log($"Failed to remove route with id {id}. Route doesn't exist");
+                LogHelper.Log($"Failed to remove route with id {id}. Route doesn't exist");
 
             return route;
         }
@@ -40,7 +40,7 @@ namespace BusinessLogic.BusinessLogicServices
             }
             else
             {
-                DalHelper.Log($"Failed to update route with id {route.Id}. Route doesn't exist");
+                LogHelper.Log($"Failed to update route with id {route.Id}. Route doesn't exist");
                 return false;
             }
         }

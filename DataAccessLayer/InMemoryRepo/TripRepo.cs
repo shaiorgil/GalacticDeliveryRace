@@ -21,6 +21,19 @@ namespace GalacticDeliveryRace.DataAccessLayer.InMemoryRepo
             return _fleet.Trips.TryAdd(trip.TripId, trip);
         }
 
+        public void AddTripEvent(long tripId, TripEvent e)
+        {
+            if (!_fleet.Trips.TryGetValue(tripId, out var trip))
+            {
+                Console.WriteLine($"\t\t\t\t\t internal.... skipped event, tripid: {tripId}, event: {e.Details}, {e.TripEventType}");
+                return;
+            }
+
+            e.Id = _fleet.GetNextTripEventId();
+            trip.TripEvents.Enqueue(e);
+            Console.WriteLine($"\t\t\t\t\t internal.... Added event, tripid: {trip.TripId}, event: {e.Details}, {e.TripEventType}");
+        }
+
         public IEnumerable<Trip> GetAllTrips()
         {
             throw new NotImplementedException();
@@ -28,7 +41,7 @@ namespace GalacticDeliveryRace.DataAccessLayer.InMemoryRepo
 
         public Trip? Remove(long id)
         {
-            throw new NotImplementedException();
+            throw new NotImplementedException(); //tryremove
         }
 
         public bool Update(Trip trip)

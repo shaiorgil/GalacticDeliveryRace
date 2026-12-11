@@ -20,7 +20,7 @@ namespace BusinessLogic.BusinessLogicServices
             }
             else
             {
-                DalHelper.Log("Failed to add vehicle, ID already exists");
+                LogHelper.Log("Failed to add vehicle, ID already exists");
                 return false;
             }
         }
@@ -38,7 +38,7 @@ namespace BusinessLogic.BusinessLogicServices
         {
             var vehicle = _vehicleRepo.RemoveVehicle(id);
             if (vehicle == null)
-                DalHelper.Log($"Failed to remove vehicle with id {id}. Vehicle doesn't exist");
+                LogHelper.Log($"Failed to remove vehicle with id {id}. Vehicle doesn't exist");
 
             return vehicle != null;
         }
@@ -51,7 +51,7 @@ namespace BusinessLogic.BusinessLogicServices
             }
             else
             {
-                DalHelper.Log($"Failed to update vehicle with id {vehicle.VehicleId}. Vehicle doesn't exist");
+                LogHelper.Log($"Failed to update vehicle with id {vehicle.VehicleId}. Vehicle doesn't exist");
                 return false;
             }
         }

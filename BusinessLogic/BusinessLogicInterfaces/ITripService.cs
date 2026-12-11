@@ -7,7 +7,7 @@ namespace BusinessLogic.BusinessLogicInterfaces
 {
     public interface ITripService
     {
-        bool AddTrip(Trip trip);
+        bool StartATrip(Trip trip);
         bool Update(Trip trip);
         Trip? Remove(long id);
         IEnumerable<Trip> GetAllTrips();

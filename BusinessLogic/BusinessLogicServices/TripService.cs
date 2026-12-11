@@ -10,14 +10,22 @@ namespace BusinessLogic.BusinessLogicServices
     public class TripService : ITripService
     {
         private readonly ITripRepo _tripRepo;
-        public TripService(ITripRepo tripRepo)
+        private readonly TripManager _tripManager;
+        public TripService(ITripRepo tripRepo, TripManager tripManager)
         {
             _tripRepo = tripRepo;
+            _tripManager = tripManager;
         }
 
-        public bool AddTrip(Trip trip)
+        public bool StartATrip(Trip trip)
         {
-            return _tripRepo.AddTrip(trip);     
+            if (_tripRepo.AddTrip(trip))
+            {
+                _tripManager.StartTrip(trip);
+                return true;
+            }
+
+            return false;
         }
 
         public IEnumerable<Trip> GetAllTrips()

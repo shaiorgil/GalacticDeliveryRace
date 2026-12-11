@@ -11,5 +11,7 @@ namespace GalacticDeliveryRace.DataAccessLayer.RepoInterfaces
         bool Update(Trip trip);
         Trip? Remove(long id);
         IEnumerable<Trip> GetAllTrips();
+        void AddTripEvent(long tripId, TripEvent e);
+
     }
 }

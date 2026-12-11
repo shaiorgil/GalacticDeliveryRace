@@ -23,7 +23,7 @@ namespace BusinessLogic.BusinessLogicServices
             }
             else
             {
-                DalHelper.Log("Failed to add driver, ID already exists");
+                LogHelper.Log("Failed to add driver, ID already exists");
                 return false;
             }
         }
@@ -36,7 +36,7 @@ namespace BusinessLogic.BusinessLogicServices
             }
             else
             {
-                DalHelper.Log($"Failed to update driver with id {driver.DriverId}. Driver doesn't exist");
+                LogHelper.Log($"Failed to update driver with id {driver.DriverId}. Driver doesn't exist");
                 return false;
             }
         }
@@ -50,7 +50,7 @@ namespace BusinessLogic.BusinessLogicServices
         {
             var driver = _driverRepo.Remove(id);
             if (driver == null)
-                DalHelper.Log($"Failed to remove driver with id {id}. Driver doesn't exist");
+                LogHelper.Log($"Failed to remove driver with id {id}. Driver doesn't exist");
 
             return driver;
         }

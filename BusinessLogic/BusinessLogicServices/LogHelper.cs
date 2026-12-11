@@ -4,7 +4,7 @@ using System.Text;
 
 namespace BusinessLogic.BusinessLogicServices
 {
-    public static class DalHelper
+    public static class LogHelper
     {
         public static void Log(string text)
         {

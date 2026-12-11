@@ -1,4 +1,6 @@
-﻿namespace GalacticDeliveryRace.DataAccessLayer.Entities
+﻿using System.Collections.Concurrent;
+
+namespace GalacticDeliveryRace.DataAccessLayer.Entities
 {
     public class Trip
     {
@@ -6,10 +8,10 @@
        // public string Name { get; set; }
        // public DateTime StartTimeUtc { get; set; }
       //  public DateTime EndTimeUtc{ get; set; }
-        public long RouteId { get; set; }
-        public long DriverId { get; set; }
-        public long VehicleId { get; set; }
-        public List<TripEvent> TripEvents { get;  } = new List<TripEvent>();
+        public long RouteId { get; internal set; }
+        public long DriverId { get; internal set; }
+        public long VehicleId { get; internal set; }
+        internal ConcurrentQueue<TripEvent> TripEvents { get;  } = new ConcurrentQueue<TripEvent>();
 
         public Trip(long routeId, long driverId, long vehicleId)
         {
