@@ -1,6 +1,7 @@
 ﻿using BusinessLogic.BusinessLogicInterfaces;
 using BusinessLogic.Dtos;
 using Common.Entities;
+using System.Text;
 
 namespace GalacticDeliveryRace
 {
@@ -172,8 +173,18 @@ namespace GalacticDeliveryRace
                             return;
                         }
 
-                       // _trips.
+                        var tripSummary = _trips.GetTripSummary(tripId);
+                        if (tripSummary == null)
+                        {
+                            Console.WriteLine("Error: trip id not found. Try again.");
+                            return;
+                        }
 
+                        Console.WriteLine($"\tTrip summary:\nId: {tripSummary.TripId}, Origin: {tripSummary.Origin}, Destination: {tripSummary.Destination}\n" +
+                            $"Checkpoints: {string.Join(", ", tripSummary.CheckpointsVisited.Select(x => x.Name))}\n" +
+                            $"Driver id: {tripSummary.DriverId}, Driver name: {tripSummary.DriverName}\n " +
+                            $"Vehicle id: {tripSummary.VehicleId}, VehicleType: {tripSummary.VehicleType}, Vehicle capacity: {tripSummary.VehicleCapacity}\n" +
+                            $"Trip events: \n\t{string.Join("\n\t", tripSummary.Events.Select(x => PrintEventSum(x)))}\n");
 
                         break;
 
@@ -210,6 +221,14 @@ namespace GalacticDeliveryRace
             }
         }
 
+        private string PrintEventSum(TripEvent te)
+        {
+            var sb = new StringBuilder();
+            sb.Append($"Event Type: {te.TripEventType} |");
+            sb.Append($"\tTime (UTC): {te.UTCTime} |");
+            sb.Append($"\tDetails   : {te.Details}");
+            return sb.ToString();
+        }
         private void RouteManagementMenu()
         {
 

@@ -37,7 +37,7 @@ namespace BusinessLogic.BusinessLogicServices
                 var currentProgress = trip.TripEvents.Where(x => x.TripEventType == GalacticEventsEnum.CheckpointReached || x.TripEventType == GalacticEventsEnum.RouteCompleted).Count() + 1; //always counting "origin"
 
                 tripsInfo.Add(new TripExpandedDetailsDto(trip.TripId, trip.IsActive, trip.RouteRec.Origin, trip.RouteRec.Destination, currentProgress, 
-                    trip.RouteRec.Checkpoints.Count(), trip.DriverRec.DriverName, trip.VehicleRec.VehicleId, trip.VehicleRec.VehicleTypeNAme));
+                    trip.RouteRec.Checkpoints.Count(), trip.DriverRec.DriverName, trip.VehicleRec.VehicleId, trip.VehicleRec.VehicleTypeName));
             }
             return tripsInfo;
         }
@@ -66,11 +66,22 @@ namespace BusinessLogic.BusinessLogicServices
 
         public bool CancelTrip(long id)
         {
-            var trip = _tripRepo.GetTripInfoById(id);
-            if (trip != null && !trip.IsActive)
-                return false;
+            //var trip = _tripRepo.GetTripInfoById(id);
+            //if (trip != null && !trip.IsActive)
+            //    return false;
 
             return _tripManager.CancelTrip(id);
+        }
+
+        public TripSummarysDto? GetTripSummary(long id)
+        {
+            var trip = _tripRepo.GetTripInfoById(id);
+            if (trip == null)
+                return null;
+
+            var tripEventsNewList = trip.TripEvents.Select(x => new TripEvent(x.Details, x.UTCTime, x.TripEventType)).ToList(); 
+            var tripSummary = new TripSummarysDto(trip.TripId, trip.RouteRec.Origin, trip.RouteRec.Destination, trip.RouteRec.Checkpoints, tripEventsNewList, trip.DriverRec.DriverId, trip.DriverRec.DriverName, trip.VehicleRec.VehicleId, trip.VehicleRec.VehicleTypeName, trip.VehicleRec.CapacityTons);
+            return tripSummary;
         }
     }
 }

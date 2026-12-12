@@ -10,5 +10,6 @@ namespace BusinessLogic.BusinessLogicInterfaces
         bool CancelTrip(long id);
         IEnumerable<TripExpandedDetailsDto> GetAllTrips();
         bool AddTripEvent(long tripId, string description, DateTime timeUtc, GalacticEventsEnum ge);
+        TripSummarysDto? GetTripSummary(long id);
     }
 }

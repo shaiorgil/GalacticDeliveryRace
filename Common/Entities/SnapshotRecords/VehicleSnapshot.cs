@@ -1,6 +1,6 @@
 ﻿namespace Common.Entities.SnapshotRecords
 {
-    public record VehicleSnapshot(long VehicleId, string VehicleTypeNAme, int CapacityTons)
+    public record VehicleSnapshot(long VehicleId, string VehicleTypeName, int CapacityTons)
     {
         public static VehicleSnapshot From(Vehicle vehicle)
         {
