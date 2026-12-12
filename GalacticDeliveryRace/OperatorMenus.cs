@@ -1,4 +1,5 @@
 ﻿using BusinessLogic.BusinessLogicInterfaces;
+using BusinessLogic.Dtos;
 using Common.Entities;
 
 namespace GalacticDeliveryRace
@@ -85,10 +86,26 @@ namespace GalacticDeliveryRace
                     case 1:
                         Console.WriteLine("Select route id for the trip");
                         var route = GetRouteFromUser();
+                        if (route == null)
+                        {
+                            Console.WriteLine("Error: bad route selected. Try again.");
+                            return;
+                        }
                         Console.WriteLine("Select vehicle id for the trip");
                         var vehicle = GetVehicleFromUser();
+                        if (vehicle == null)
+                        {
+                            Console.WriteLine("Error: bad vehicle selected. Try again.");
+                            return; 
+                        }
+
                         Console.WriteLine("Select driver id for the trip");
                         var driver = GetDriverFromUser();
+                        if (driver == null)
+                        {
+                            Console.WriteLine("Error: bad driver selected. Try again.");
+                            return;
+                        }
 
                         if (_trips.StartATrip(route, driver, vehicle))
                             PrintResult($"Trip created: \nRoute: {route.Id}\nDriver: {driver.DriverId}\nVehicle: {vehicle.VehicleId}", ConsoleColor.Green);
@@ -107,7 +124,7 @@ namespace GalacticDeliveryRace
                             Console.WriteLine($"({i}) {(GalacticEventsEnum)i} ");
 
                         var userSelection = GetIntFromUser();
-                        if (userSelection < 0 || userSelection >5)
+                        if (userSelection < 0 || userSelection > 5)
                         {
                             Console.WriteLine("Error: select from available options only. Please start over");
                             return;
@@ -257,26 +274,26 @@ namespace GalacticDeliveryRace
             }
         }
 
-        private Driver GetDriverFromUser()
+        private Driver? GetDriverFromUser()
         {
-            var drivers = _drivers.GetAllDrivers().ToList();
+            var drivers = _drivers.GetAllDrivers();
             foreach (var d in drivers)
                 Console.WriteLine($"\tDriver id: {d.DriverId}, Driver name: {d.Name}");
 
             var id = GetLongFromUser();
-            var driver = drivers.First(x => x.DriverId == id);
+            var driver = drivers.FirstOrDefault(x => x.DriverId == id);
 
             return driver;
         }
 
-        private Vehicle GetVehicleFromUser()
+        private Vehicle? GetVehicleFromUser()
         {
-            var vehicles = _vehicles.GetAllVehicles().ToList();
+            var vehicles = _vehicles.GetAllVehicles();
             foreach (var v in vehicles)
                 Console.WriteLine($"\tVehicle id: {v.VehicleId}, Vehicle type: {v.Type.TypeName}");
 
             var id = GetLongFromUser();
-            var vehicle = vehicles.First(x => x.VehicleId == id);
+            var vehicle = vehicles.FirstOrDefault(x => x.VehicleId == id);
 
             return vehicle;
         }
@@ -292,19 +309,19 @@ namespace GalacticDeliveryRace
 
             if (trips.Count() == 0 || !waitForInput)
                 return -1;
-            
+
             return GetLongFromUser();
 
         }
 
-        private Route GetRouteFromUser()
+        private Route? GetRouteFromUser()
         {
-            var routes = _routes.GetAllRoutes().ToList();
+            var routes = _routes.GetAllRoutes();
             foreach (var r in routes)
                 Console.WriteLine($"\tRoute Id: {r.Id}, Route name: {r.Name}");
 
             var id = GetLongFromUser();
-            var route = routes.First(x => x.Id == id);
+            var route = routes.FirstOrDefault(x => x.Id == id);
 
             return route;
         }
