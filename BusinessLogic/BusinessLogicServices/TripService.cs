@@ -10,17 +10,10 @@ namespace BusinessLogic.BusinessLogicServices
     {
         private readonly ITripRepo _tripRepo;
         private readonly TripManager _tripManager;
-        private readonly IDriverRepo _driverRepo;
-        private readonly IRouteRepo _routeRepo;
-        private readonly IVehicleRepo _vehicleRepo;
-
-        public TripService(ITripRepo tripRepo, TripManager tripManager, IDriverRepo driverRepo, IRouteRepo routeRepo, IVehicleRepo vehicleRepo)
+        public TripService(ITripRepo tripRepo, TripManager tripManager)
         {
             _tripRepo = tripRepo;
             _tripManager = tripManager;
-            _driverRepo = driverRepo;
-            _routeRepo = routeRepo;
-            _vehicleRepo = vehicleRepo;
         }
 
         public bool StartATrip(Route route, Driver driver, Vehicle vehicle)

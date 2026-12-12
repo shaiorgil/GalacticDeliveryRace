@@ -71,7 +71,7 @@ namespace GalacticDeliveryRace
             Console.WriteLine("(2) Add an event to an ongoing trip");
             Console.WriteLine("(3) Stop (cancel) a trip");
             Console.WriteLine("(4) Show all (active and non-active) trips");
-            Console.WriteLine("(5) Show a single trip summary"); /////////
+            Console.WriteLine("(5) Show a single trip summary");
             Console.WriteLine("(6) Remove (delete) a trip");
             Console.WriteLine("(0) Return to previous menu");
 
