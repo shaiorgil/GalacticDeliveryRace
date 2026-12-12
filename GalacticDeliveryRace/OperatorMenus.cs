@@ -94,7 +94,7 @@ namespace GalacticDeliveryRace
 
                     case 2:
                         Console.WriteLine("Select trip id");
-                        var tripId = SelectTripForUser();
+                        var tripId = SelectTripForUser(true);
                         if (tripId == -1)
                             return;
 
@@ -123,7 +123,7 @@ namespace GalacticDeliveryRace
                     case 3:
 
                         Console.WriteLine("Select trip id");
-                        tripId = SelectTripForUser();
+                        tripId = SelectTripForUser(true);
                         if (tripId == -1)
                             return;
 
@@ -134,7 +134,7 @@ namespace GalacticDeliveryRace
                         break;
 
                     case 4:
-                        SelectTripForUser();
+                        SelectTripForUser(false);
                         break;
 
                     case 5:
@@ -147,7 +147,7 @@ namespace GalacticDeliveryRace
 
                     case 6:
                         Console.WriteLine("Select trip id");
-                        tripId = SelectTripForUser();
+                        tripId = SelectTripForUser(true);
                         if (tripId == -1)
                             return;
 
@@ -162,6 +162,7 @@ namespace GalacticDeliveryRace
                         Console.Clear();
                         return;
                     default:
+                        Console.WriteLine("Option not in menu");
                         break;
                 }
                 Console.WriteLine("\n\nHit Enter to proceed to main menu");
@@ -239,6 +240,7 @@ namespace GalacticDeliveryRace
                         return;
 
                     default:
+                        Console.WriteLine("Option not in menu");
                         break;
                 }
                 Console.WriteLine("\n\nHit Enter to proceed to main menu");
@@ -278,16 +280,16 @@ namespace GalacticDeliveryRace
             return vehicle;
         }
 
-        private long SelectTripForUser()
+        private long SelectTripForUser(bool waitForInput)
         {
             var trips = _trips.GetAllTrips().ToList();
 
             Console.WriteLine("\tTrips:");
             foreach (var t in trips)
                 Console.WriteLine($"\tTrip Id: {t.TripId}, {(t.IsActive ? "Active" : "Not-Active")}, Origin: {t.Origin}, " +
-                    $"Destination: {t.Destination}, {t.checkpointsAmount} checkpoints, Driver: {t.DriverName}, Vehicle: {t.VehicleId}, VehicleType: {t.VehicleType}");
+                    $"Destination: {t.Destination}, Progress: {t.CompletedProgress}/{t.checkpointsAmount + 2}, Driver: {t.DriverName}, Vehicle id: {t.VehicleId}, VehicleType: {t.VehicleType}");
 
-            if (trips.Count() == 0)
+            if (trips.Count() == 0 || !waitForInput)
                 return -1;
             
             return GetLongFromUser();
@@ -394,6 +396,7 @@ namespace GalacticDeliveryRace
                         Console.Clear();
                         return;
                     default:
+                        Console.WriteLine("Option not in menu");
                         break;
                 }
                 Console.WriteLine("\n\nHit Enter to proceed to main menu");
@@ -471,6 +474,7 @@ namespace GalacticDeliveryRace
                         Console.Clear();
                         return;
                     default:
+                        Console.WriteLine("Option not in menu");
                         break;
                 }
                 Console.WriteLine("\n\nHit Enter for main menu");

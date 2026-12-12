@@ -37,14 +37,16 @@ namespace BusinessLogic.BusinessLogicServices
         public IEnumerable<TripExpandedDetailsDto> GetAllTrips()
         {
             var tripsInfo = new List<TripExpandedDetailsDto>();
-            var trips = _tripRepo.GetAllTrips();
+            var trips = _tripRepo.GetAllTrips().ToList();
             var routes = _routeRepo.GetAllRoutes().ToDictionary(r => r.Id);
             var drivers = _driverRepo.GetAllDrivers().ToDictionary(d => d.DriverId);
             var vehicles = _vehicleRepo.GetAllVehicles().ToDictionary(v => v.VehicleId);
             foreach (var trip in trips)
             {
-                tripsInfo.Add(new TripExpandedDetailsDto(trip.TripId, trip.IsActive, routes[trip.RouteId].Origin, routes[trip.RouteId].Destination, routes[trip.RouteId].Checkpoints.Count(),
-                    drivers[trip.DriverId].Name, trip.VehicleId, vehicles[trip.VehicleId].Type.TypeName));
+                var currentProgress = trip.TripEvents.Where(x => x.TripEventType == GalacticEventsEnum.CheckpointReached || x.TripEventType == GalacticEventsEnum.RouteCompleted).Count() + 1; //always counting "origin"
+
+                tripsInfo.Add(new TripExpandedDetailsDto(trip.TripId, trip.IsActive, routes[trip.RouteId].Origin, routes[trip.RouteId].Destination, 
+                    currentProgress, routes[trip.RouteId].Checkpoints.Count(), drivers[trip.DriverId].Name, trip.VehicleId, vehicles[trip.VehicleId].Type.TypeName));
             }
             return tripsInfo;
         }
