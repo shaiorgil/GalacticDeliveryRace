@@ -1,6 +1,7 @@
 ﻿using BusinessLogic.BusinessLogicInterfaces;
 using BusinessLogic.Dtos;
 using Common.Entities;
+using Common.Entities.SnapshotRecords;
 using GalacticDeliveryRace.DataAccessLayer.RepoInterfaces;
 
 namespace BusinessLogic.BusinessLogicServices
@@ -22,9 +23,9 @@ namespace BusinessLogic.BusinessLogicServices
             _vehicleRepo = vehicleRepo;
         }
 
-        public bool StartATrip(long routeId, long driverId, long vehicleId)
+        public bool StartATrip(Route route, Driver driver, Vehicle vehicle)
         {
-            var trip = new Trip(routeId, driverId, vehicleId);
+            var trip = new Trip(RouteSnapshot.From(route), DriverSnapshot.From(driver), VehicleSnapshot.From(vehicle));
             if (_tripRepo.AddTrip(trip))
             {
                 _tripManager.StartTrip(trip);
@@ -38,34 +39,15 @@ namespace BusinessLogic.BusinessLogicServices
         {
             var tripsInfo = new List<TripExpandedDetailsDto>();
             var trips = _tripRepo.GetAllTrips().ToList();
-            var routes = _routeRepo.GetAllRoutes().ToDictionary(r => r.Id);
-            var drivers = _driverRepo.GetAllDrivers().ToDictionary(d => d.DriverId);
-            var vehicles = _vehicleRepo.GetAllVehicles().ToDictionary(v => v.VehicleId);
             foreach (var trip in trips)
             {
                 var currentProgress = trip.TripEvents.Where(x => x.TripEventType == GalacticEventsEnum.CheckpointReached || x.TripEventType == GalacticEventsEnum.RouteCompleted).Count() + 1; //always counting "origin"
 
-                tripsInfo.Add(new TripExpandedDetailsDto(trip.TripId, trip.IsActive, routes[trip.RouteId].Origin, routes[trip.RouteId].Destination, 
-                    currentProgress, routes[trip.RouteId].Checkpoints.Count(), drivers[trip.DriverId].Name, trip.VehicleId, vehicles[trip.VehicleId].Type.TypeName));
+                tripsInfo.Add(new TripExpandedDetailsDto(trip.TripId, trip.IsActive, trip.RouteRec.Origin, trip.RouteRec.Destination, currentProgress, 
+                    trip.RouteRec.Checkpoints.Count(), trip.DriverRec.DriverName, trip.VehicleRec.VehicleId, trip.VehicleRec.VehicleTypeNAme));
             }
             return tripsInfo;
         }
-
-        //public TripExpandedDetailsDto GetTripInfoById(long tripId)
-        //{
-        //    var trip = _tripRepo.GetTripInfoById(tripId);
-        //    if (trip == null)
-        //        return null;
-
-        //    var driver = _driverRepo.GetDriverById(trip.DriverId);
-        //    var vehicle = _vehicleRepo.GetVehicleById(trip.VehicleId);
-        //    var route = _routeRepo.GetRouteById(trip.RouteId);
-        //    return new TripExpandedDetailsDto(tripId, route?.Origin ?? "Origin not found", route?.Destination ?? "Destination not found", 
-        //        driver?.Name ?? "Driver not found" , trip.VehicleId, vehicle?.Type.TypeName ?? "Vehicle not found");      
-        //
-        //                tripsInfo.Add(new TripExpandedDetailsDto(trip.TripId, trip.IsActive, route?.Origin ?? "Origin not found", route?.Destination ?? "Destination not found", 
-        //route?.Checkpoints.Count() ?? 0, driver?.Name ?? "Driver not found", trip.VehicleId, vehicle?.Type.TypeName ?? "Vehicle not found"));
-        //}
 
         public Trip? RemoveTrip(long id)
         {

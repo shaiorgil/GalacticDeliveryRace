@@ -26,11 +26,12 @@ namespace GalacticDeliveryRace
         {
             while (true)
             {
+                Console.Clear();
                 Console.WriteLine("Type an operation number from the menu below:");
                 Console.WriteLine("(1) Manage drivers");
                 Console.WriteLine("(2) Manage vehicles");
                 Console.WriteLine("(3) Manage routes");
-                Console.WriteLine("(4) Manage trips and trip-events"); // "(7) Print trip summary"
+                Console.WriteLine("(4) Manage trips and trip-events");
                 Console.WriteLine("(0) Quit");
 
                 Console.WriteLine("Please select a number from the options above");
@@ -55,6 +56,9 @@ namespace GalacticDeliveryRace
                         Console.WriteLine("Thank you for using Galactic Delivery Race software, come again!");
                         return;
                     default:
+                        Console.WriteLine("Option not in menu\n");
+                        Console.WriteLine("\nHit Enter to proceed");
+                        Console.ReadLine();
                         break;
                 }
             }
@@ -68,7 +72,7 @@ namespace GalacticDeliveryRace
             Console.WriteLine("(3) Stop (cancel) a trip");
             Console.WriteLine("(4) Show all (active and non-active) trips");
             Console.WriteLine("(5) Show a single trip summary"); /////////
-            Console.WriteLine("(6) Remove (delete) a trip"); ///////
+            Console.WriteLine("(6) Remove (delete) a trip");
             Console.WriteLine("(0) Return to previous menu");
 
             Console.WriteLine("Please select a number from the options above");
@@ -86,7 +90,7 @@ namespace GalacticDeliveryRace
                         Console.WriteLine("Select driver id for the trip");
                         var driver = GetDriverFromUser();
 
-                        if (_trips.StartATrip(route.Id, driver.DriverId, vehicle.VehicleId))
+                        if (_trips.StartATrip(route, driver, vehicle))
                             PrintResult($"Trip created: \nRoute: {route.Id}\nDriver: {driver.DriverId}\nVehicle: {vehicle.VehicleId}", ConsoleColor.Green);
                         else
                             PrintResult($"Failed to add Trip", ConsoleColor.Red);
@@ -138,9 +142,10 @@ namespace GalacticDeliveryRace
                         break;
 
                     case 5:
-                        //Console.WriteLine("Select trip id");
-                        //PrintAllTrips();
-                        //tripId = GetLongFromUser();
+                        Console.WriteLine("Select trip id");
+                        tripId = SelectTripForUser(true);
+                        if (tripId == -1)
+                            return;
 
 
                         break;
@@ -159,14 +164,11 @@ namespace GalacticDeliveryRace
                         break;
 
                     case 0:
-                        Console.Clear();
                         return;
                     default:
                         Console.WriteLine("Option not in menu");
                         break;
                 }
-                Console.WriteLine("\n\nHit Enter to proceed to main menu");
-                Console.ReadLine();
             }
             catch (Exception ex)
             {
@@ -174,7 +176,8 @@ namespace GalacticDeliveryRace
             }
             finally
             {
-                Console.Clear();
+                Console.WriteLine("\n\nHit Enter to proceed to main menu");
+                Console.ReadLine();
             }
         }
 
@@ -236,15 +239,12 @@ namespace GalacticDeliveryRace
                         break;
 
                     case 0:
-                        Console.Clear();
                         return;
 
                     default:
                         Console.WriteLine("Option not in menu");
                         break;
                 }
-                Console.WriteLine("\n\nHit Enter to proceed to main menu");
-                Console.ReadLine();
             }
             catch (Exception ex)
             {
@@ -252,7 +252,8 @@ namespace GalacticDeliveryRace
             }
             finally
             {
-                Console.Clear();
+                Console.WriteLine("\n\nHit Enter to proceed to main menu");
+                Console.ReadLine();
             }
         }
 
@@ -287,7 +288,7 @@ namespace GalacticDeliveryRace
             Console.WriteLine("\tTrips:");
             foreach (var t in trips)
                 Console.WriteLine($"\tTrip Id: {t.TripId}, {(t.IsActive ? "Active" : "Not-Active")}, Origin: {t.Origin}, " +
-                    $"Destination: {t.Destination}, Progress: {t.CompletedProgress}/{t.checkpointsAmount + 2}, Driver: {t.DriverName}, Vehicle id: {t.VehicleId}, VehicleType: {t.VehicleType}");
+                    $"Destination: {t.Destination}, Progress: {t.CurrentProgress}/{t.CheckpointsAmount + 2}, Driver: {t.DriverName}, Vehicle id: {t.VehicleId}, VehicleType: {t.VehicleType}");
 
             if (trips.Count() == 0 || !waitForInput)
                 return -1;
@@ -361,6 +362,11 @@ namespace GalacticDeliveryRace
                     case 1:
                         Console.WriteLine("Vehicle type?");
                         var type = SelectFromVehicleTypes();
+                        if (type == null)
+                        {
+                            Console.WriteLine("Error: bad type selected. Try again.");
+                            return;
+                        }
                         Console.WriteLine("Vehicle id to add?");
                         long id = GetLongFromUser();
 
@@ -374,6 +380,11 @@ namespace GalacticDeliveryRace
                         id = GetLongFromUser();
                         Console.WriteLine("Vehicle type to set?");
                         type = SelectFromVehicleTypes();
+                        if (type == null)
+                        {
+                            Console.WriteLine("Error: bad type selected. Try again.");
+                            return;
+                        }
                         if (_vehicles.UpdateVehicle(new Vehicle(id, type)))
                             PrintResult($"Vehicle {id}, updated sucessfully", ConsoleColor.Green);
                         else
@@ -393,14 +404,11 @@ namespace GalacticDeliveryRace
                             Console.WriteLine($"\tId: {v.VehicleId}, Vehicle Type: {v.Type.TypeName} ");
                         break;
                     case 0:
-                        Console.Clear();
                         return;
                     default:
                         Console.WriteLine("Option not in menu");
                         break;
                 }
-                Console.WriteLine("\n\nHit Enter to proceed to main menu");
-                Console.ReadLine();
             }
             catch (Exception ex)
             {
@@ -408,16 +416,19 @@ namespace GalacticDeliveryRace
             }
             finally
             {
-                Console.Clear();
+                Console.WriteLine("\n\nHit Enter to proceed to main menu");
+                Console.ReadLine();
             }
         }
 
-        private VehicleType SelectFromVehicleTypes()
+        private VehicleType? SelectFromVehicleTypes()
         {
             var types = _vehicles.GetAllVehicleTypes().ToList();
             for (var i = 0; i < types.Count(); i++)
                 Console.WriteLine($"\t({i}) {types[i].TypeName}");
             int typeSelection = GetIntFromUser();
+            if (typeSelection < 0 || typeSelection > types.Count())
+                return null;
             return types[typeSelection];
         }
 
@@ -471,14 +482,11 @@ namespace GalacticDeliveryRace
                             Console.WriteLine($"\tId: {d.DriverId}, Driver Name: {d.Name} ");
                         break;
                     case 0:
-                        Console.Clear();
                         return;
                     default:
                         Console.WriteLine("Option not in menu");
                         break;
                 }
-                Console.WriteLine("\n\nHit Enter for main menu");
-                Console.ReadLine();
             }
             catch (Exception ex)
             {
@@ -486,7 +494,8 @@ namespace GalacticDeliveryRace
             }
             finally
             {
-                Console.Clear();
+                Console.WriteLine("\n\nHit Enter to proceed to main menu");
+                Console.ReadLine();
             }
         }
 

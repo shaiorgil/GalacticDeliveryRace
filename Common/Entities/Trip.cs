@@ -1,21 +1,23 @@
-﻿using System.Collections.Concurrent;
+﻿using Common.Entities.SnapshotRecords;
+using System.Collections.Concurrent;
 
 namespace Common.Entities
 {
+
     public class Trip
     {
         public long TripId { get; set; }
-        public long RouteId { get; set; }
-        public long DriverId { get; set; }
-        public long VehicleId { get; set; }
+        public RouteSnapshot RouteRec { get; }
+        public DriverSnapshot DriverRec { get; }
+        public VehicleSnapshot VehicleRec { get; }
         public bool IsActive { get; set; } = true;
-        public ConcurrentQueue<TripEvent> TripEvents { get;  } = new ConcurrentQueue<TripEvent>();
+        public ConcurrentQueue<TripEvent> TripEvents { get; } = new ConcurrentQueue<TripEvent>();
 
-        public Trip(long routeId, long driverId, long vehicleId)
+        public Trip(RouteSnapshot route, DriverSnapshot driver, VehicleSnapshot vehicle)
         {
-            RouteId = routeId;
-            DriverId = driverId;
-            VehicleId = vehicleId;
+            RouteRec = route;
+            DriverRec = driver;
+            VehicleRec = vehicle;
         }
     }
 }

@@ -26,12 +26,6 @@ namespace GalacticDeliveryRace.DataAccessLayer.InMemoryRepo
             return _fleet.VehicleTypes;
         }
 
-        public Vehicle? GetVehicleById(long id)
-        {
-            _fleet.Vehicles.TryGetValue(id, out var vehicle);
-            return vehicle;
-        }
-
         public Vehicle? RemoveVehicle(long id)
         {
             _fleet.Vehicles.Remove(id, out var vehicle);

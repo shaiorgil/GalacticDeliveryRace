@@ -54,23 +54,17 @@ namespace BusinessLogic.BusinessLogicServices
         {
             try
             {
-                var route = _routesRepo.GetRouteById(trip.RouteId);
-                if (route == null)
-                {
-                    _tripRepo.AddTripEvent(trip.TripId, new TripEvent($"No routes for trip id {trip.TripId}", DateTime.UtcNow, GalacticEventsEnum.ErrorOccured));
-                    return;
-                }
 
-                _tripRepo.AddTripEvent(trip.TripId, new TripEvent($"Trip started from: {route.Origin}", DateTime.UtcNow, GalacticEventsEnum.RouteStarted));
+                _tripRepo.AddTripEvent(trip.TripId, new TripEvent($"Trip started from: {trip.RouteRec.Origin}", DateTime.UtcNow, GalacticEventsEnum.RouteStarted));
                 await Task.Delay(TimeSpan.FromSeconds(_durationToNextDestSec), ct);
 
-                foreach (var checkPoint in route.Checkpoints)
+                foreach (var checkPoint in trip.RouteRec.Checkpoints)
                 {
                     _tripRepo.AddTripEvent(trip.TripId, new TripEvent($"Checkpoint {checkPoint.Name} reached", DateTime.UtcNow, GalacticEventsEnum.CheckpointReached));
                     await Task.Delay(TimeSpan.FromSeconds(_durationToNextDestSec), ct);
                 }
 
-                _tripRepo.AddTripEvent(trip.TripId, new TripEvent($"Trip finished at: {route.Destination}", DateTime.UtcNow, GalacticEventsEnum.RouteCompleted));
+                _tripRepo.AddTripEvent(trip.TripId, new TripEvent($"Trip finished at: {trip.RouteRec.Destination}", DateTime.UtcNow, GalacticEventsEnum.RouteCompleted));
             }
             catch (OperationCanceledException)
             {
