@@ -1,40 +1,33 @@
 ﻿using BusinessLogic.BusinessLogicInterfaces;
 using Common.Entities;
 using GalacticDeliveryRace.DataAccessLayer.RepoInterfaces;
+using System.Reflection.Metadata.Ecma335;
+using System.Text.RegularExpressions;
 
 namespace BusinessLogic.BusinessLogicServices
 {
     public class DriverService : IDriverService
     {
         private readonly IDriverRepo _driverRepo;
-        public DriverService(IDriverRepo driverRepo)
+        private readonly ITripService _tripService;
+        public DriverService(IDriverRepo driverRepo, ITripService tripService)
         {
             _driverRepo = driverRepo;
+            _tripService = tripService;
         }
-        public bool Add(Driver driver)
+        public void Add(long id, string name)
         {
-            if (_driverRepo.Add(driver))
-            {
-                return true;
-            }
-            else
-            {
-                LogHelper.Log("Failed to add driver, ID already exists");
-                return false;
-            }
+            ValidateInput(id, name);
+
+            if (!_driverRepo.AddDriver(new Driver(id, name)))
+                throw new Exception($"Failed to add driver, id {id} already exists");
         }
 
-        public bool Update(Driver driver)
+        public bool Update(long id, string name)
         {
-            if (_driverRepo.Update(driver))
-            {
-                return true;
-            }
-            else
-            {
-                LogHelper.Log($"Failed to update driver with id {driver.DriverId}. Driver doesn't exist");
-                return false;
-            }
+            ValidateInput(id, name);
+
+            return _driverRepo.Update(id, name);
         }
 
         public IEnumerable<Driver> GetAllDrivers()
@@ -44,11 +37,26 @@ namespace BusinessLogic.BusinessLogicServices
 
         public Driver? Remove(long id)
         {
+            if (id < 0)
+                throw new ArgumentException($"{id} not valid");
+
+            var trip = _tripService.GetAllTrips().FirstOrDefault(x => x.DriverId == id && x.IsActive == true);
+            if (trip != null)
+                throw new Exception($"Unable to remove driver with id {id}. Driver in active trip id:{trip.TripId}");
+
             var driver = _driverRepo.Remove(id);
             if (driver == null)
-                LogHelper.Log($"Failed to remove driver with id {id}. Driver doesn't exist");
+                throw new Exception($"Failed to remove driver with id {id}. Driver doesn't exist");
 
             return driver;
+        }
+        private static void ValidateInput(long id, string name)
+        {
+            if (!Regex.IsMatch(name, "^[a-zA-Z0-9]+$"))
+                throw new ArgumentException($"{name} has special characters");
+
+            if (id < 0)
+                throw new ArgumentException($"{id} not valid");
         }
     }
 }

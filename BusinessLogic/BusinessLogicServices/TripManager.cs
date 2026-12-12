@@ -68,12 +68,12 @@ namespace BusinessLogic.BusinessLogicServices
             }
             catch (OperationCanceledException)
             {
-                LogHelper.Log("Trip was canceled");
+               // LogHelper.Log("Trip was canceled");
                 _tripRepo.AddTripEvent(trip.TripId, new TripEvent($"Trip id {trip.TripId} was canceled", DateTime.UtcNow, GalacticEventsEnum.TripCanceled));
             }
             catch (Exception e)
             {
-                LogHelper.Log("An error has occured with trip");
+                //LogHelper.Log("An error has occured with trip");
                 _tripRepo.AddTripEvent(trip.TripId, new TripEvent($"Trip id {trip.TripId} had an issue {e.Message}", DateTime.UtcNow, GalacticEventsEnum.ErrorOccured));
             }
         }

@@ -11,22 +11,28 @@ namespace GalacticDeliveryRace.DataAccessLayer.InMemoryRepo
             _fleet = fleet;
         }
 
-        public bool Add(Driver driver)
+        public bool AddDriver(Driver driver)
         {
             return _fleet.Drivers.TryAdd(driver.DriverId, driver);
         }
 
-        public bool Update(Driver driver)
+        public bool Update(long id, string name)
         {
-            if (_fleet.Drivers.ContainsKey(driver.DriverId))
+            if (_fleet.Drivers.ContainsKey(id))
             {
-                _fleet.Drivers[driver.DriverId].Name = driver.Name;
+                _fleet.Drivers[id].Name = name;
                 return true;
             }
             else
             {
                 return false;
             }
+        }
+
+        public Driver? GetDriverById(long id)
+        {
+            _fleet.Drivers.TryGetValue(id, out var driver);
+            return driver;
         }
 
         public IEnumerable<Driver> GetAllDrivers()

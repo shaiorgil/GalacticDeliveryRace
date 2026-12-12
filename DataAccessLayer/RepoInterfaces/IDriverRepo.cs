@@ -4,9 +4,11 @@ namespace GalacticDeliveryRace.DataAccessLayer.RepoInterfaces
 {
     public interface IDriverRepo
     {
-         bool Add(Driver driver);
-         bool Update(Driver driver);
-         Driver? Remove(long id);
+        bool AddDriver(Driver driver);
+        bool Update(long id, string name);
+        Driver? Remove(long id);
         IEnumerable<Driver> GetAllDrivers();
+        Driver? GetDriverById(long id);
+
     }
 }

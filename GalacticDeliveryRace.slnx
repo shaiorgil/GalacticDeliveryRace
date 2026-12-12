@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="BusinessLogic/BusinessLogic.csproj" />
+  <Project Path="BusinessLogicFixture/BusinessLogicFixture.csproj" Id="80c55e54-faf3-4974-afb1-da611fbb192b" />
   <Project Path="Common/Common.csproj" />
   <Project Path="DataAccessLayer/DataAccessLayer.csproj" />
   <Project Path="GalacticDeliveryRace/GalacticDeliveryRace.csproj" />

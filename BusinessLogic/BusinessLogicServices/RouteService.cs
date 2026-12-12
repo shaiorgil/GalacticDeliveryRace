@@ -25,23 +25,23 @@ namespace BusinessLogic.BusinessLogicServices
         public Route? RemoveRoute(long id)
         {
             var route = _routeRepo.RemoveRoute(id);
-            if (route == null)
-                LogHelper.Log($"Failed to remove route with id {id}. Route doesn't exist");
+           // if (route == null)
+            //    LogHelper.Log($"Failed to remove route with id {id}. Route doesn't exist");
 
             return route;
         }
 
         public bool UpdateRoute(Route route)
         {
-            if (_routeRepo.UpdateRoute(route))
-            {
+         //   if (_routeRepo.UpdateRoute(route))
+        //    {
                 return true;
-            }
-            else
-            {
-                LogHelper.Log($"Failed to update route with id {route.Id}. Route doesn't exist");
-                return false;
-            }
+       //     }
+       //     else
+       //     {
+             //   LogHelper.Log($"Failed to update route with id {route.Id}. Route doesn't exist");
+             //   return false;
+       //     }
         }
     }
 }

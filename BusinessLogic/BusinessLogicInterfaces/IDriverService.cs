@@ -4,8 +4,8 @@ namespace BusinessLogic.BusinessLogicInterfaces
 {
     public interface IDriverService
     {
-        bool Add(Driver driver);
-        bool Update(Driver driver);
+        void Add(long id, string name);
+        bool Update(long id, string name);
         Driver? Remove(long id);
         IEnumerable<Driver> GetAllDrivers();
     }
