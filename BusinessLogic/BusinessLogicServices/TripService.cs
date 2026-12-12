@@ -66,10 +66,6 @@ namespace BusinessLogic.BusinessLogicServices
 
         public bool CancelTrip(long id)
         {
-            //var trip = _tripRepo.GetTripInfoById(id);
-            //if (trip != null && !trip.IsActive)
-            //    return false;
-
             return _tripManager.CancelTrip(id);
         }
 
@@ -78,6 +74,9 @@ namespace BusinessLogic.BusinessLogicServices
             var trip = _tripRepo.GetTripInfoById(id);
             if (trip == null)
                 return null;
+
+            if (trip.IsActive)
+                throw new Exception($"Summary only available for completed trips. Trip {id} is still active");
 
             var tripEventsNewList = trip.TripEvents.Select(x => new TripEvent(x.Details, x.UTCTime, x.TripEventType)).ToList(); 
             var tripSummary = new TripSummarysDto(trip.TripId, trip.RouteRec.Origin, trip.RouteRec.Destination, trip.RouteRec.Checkpoints, tripEventsNewList, trip.DriverRec.DriverId, trip.DriverRec.DriverName, trip.VehicleRec.VehicleId, trip.VehicleRec.VehicleTypeName, trip.VehicleRec.CapacityTons);
