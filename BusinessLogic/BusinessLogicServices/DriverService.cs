@@ -40,9 +40,9 @@ namespace BusinessLogic.BusinessLogicServices
             if (id < 0)
                 throw new ArgumentException($"{id} not valid");
 
-            var trip = _tripService.GetAllTrips().FirstOrDefault(x => x.DriverId == id && x.IsActive == true);
-            if (trip != null)
-                throw new Exception($"Unable to remove driver with id {id}. Driver in active trip id:{trip.TripId}");
+            var tripIds = _tripService.GetAllTrips().Where(x => x.DriverId == id && x.IsActive == true).ToList();
+            if (tripIds != null && tripIds.Count() > 0)
+                throw new Exception($"Unable to remove driver with id {id}. Driver in active trip(s) id:{string.Join(", ", tripIds)}");
 
             var driver = _driverRepo.Remove(id);
             if (driver == null)

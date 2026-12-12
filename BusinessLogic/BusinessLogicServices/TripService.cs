@@ -36,7 +36,7 @@ namespace BusinessLogic.BusinessLogicServices
             {
                 var currentProgress = trip.TripEvents.Where(x => x.TripEventType == GalacticEventsEnum.CheckpointReached || x.TripEventType == GalacticEventsEnum.RouteCompleted).Count() + 1; //always counting "origin"
 
-                tripsInfo.Add(new TripExpandedDetailsDto(trip.TripId, trip.IsActive, trip.RouteRec.Origin, trip.RouteRec.Destination, currentProgress, 
+                tripsInfo.Add(new TripExpandedDetailsDto(trip.TripId, trip.IsActive, trip.RouteRec.RouteId, trip.RouteRec.Origin, trip.RouteRec.Destination, currentProgress, 
                     trip.RouteRec.Checkpoints.Count(), trip.DriverRec.DriverId ,trip.DriverRec.DriverName, trip.VehicleRec.VehicleId, trip.VehicleRec.VehicleTypeName));
             }
             return tripsInfo;

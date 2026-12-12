@@ -276,8 +276,6 @@ namespace GalacticDeliveryRace
                         route = _routes.RemoveRoute(route.Id);
                         if (route != null)
                             PrintResult($"Route {route.Name} id {route.Id} sucessfully removed", ConsoleColor.Green);
-                        else
-                            PrintResult($"Failed to remove route, id doesn't exist. Make sure the route had already been added, and validate id details", ConsoleColor.Red);
                         break;
 
                     case 4:

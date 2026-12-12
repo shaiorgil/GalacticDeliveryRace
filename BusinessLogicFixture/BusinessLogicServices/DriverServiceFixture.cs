@@ -9,7 +9,7 @@ namespace BusinessLogicFixture.BusinessLogicServices
 {
     public class DriverServiceFixture
     {
-        private readonly DriverService _driverService;
+        private readonly IDriverService _driverService;
         private readonly IDriverRepo _driverRepo = Substitute.For<IDriverRepo>();
         private readonly ITripService _tripService = Substitute.For<ITripService>();
         public DriverServiceFixture()
@@ -119,12 +119,10 @@ namespace BusinessLogicFixture.BusinessLogicServices
         [Fact]
         public void RemoveDriverWithActiveTripFailureExpected()
         {
-          //  var driver = new Driver(2, "drv");
-          //  _driverRepo.Remove(Arg.Any<long>()).Returns(driver);
-            _tripService.GetAllTrips().Returns(new List<TripExpandedDetailsDto>() { new TripExpandedDetailsDto(1, true, "", "", 1, 1, 1, "driver1", 1, "")});
+            _tripService.GetAllTrips().Returns(new List<TripExpandedDetailsDto>() { new TripExpandedDetailsDto(1, true, 1, "", "", 1, 1, 1, "driver1", 1, "")});
 
             var exRes = Assert.Throws<Exception>(() => _driverService.Remove(1));
-            Assert.Contains("Driver in active trip id", exRes.Message);
+            Assert.Contains("Driver in active trip(s) id", exRes.Message);
         }
 
         [Fact]
