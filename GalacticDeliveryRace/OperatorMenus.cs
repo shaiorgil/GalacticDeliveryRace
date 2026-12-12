@@ -88,22 +88,22 @@ namespace GalacticDeliveryRace
                         var route = GetRouteFromUser();
                         if (route == null)
                         {
-                            Console.WriteLine("Error: bad route selected. Try again.");
+                            Console.WriteLine("Error: bad route id selected. Try again.");
                             return;
                         }
                         Console.WriteLine("Select vehicle id for the trip");
                         var vehicle = GetVehicleFromUser();
                         if (vehicle == null)
                         {
-                            Console.WriteLine("Error: bad vehicle selected. Try again.");
-                            return; 
+                            Console.WriteLine("Error: bad vehicle id selected. Try again.");
+                            return;
                         }
 
                         Console.WriteLine("Select driver id for the trip");
                         var driver = GetDriverFromUser();
                         if (driver == null)
                         {
-                            Console.WriteLine("Error: bad driver selected. Try again.");
+                            Console.WriteLine("Error: bad driver id selected. Try again.");
                             return;
                         }
 
@@ -117,7 +117,10 @@ namespace GalacticDeliveryRace
                         Console.WriteLine("Select trip id");
                         var tripId = SelectTripForUser(true);
                         if (tripId == -1)
+                        {
+                            Console.WriteLine("Error: bad trip id selected. Try again.");
                             return;
+                        }
 
                         Console.WriteLine("Choose an event type to add: ");
                         for (var i = 0; i < 6; i++)
@@ -146,8 +149,10 @@ namespace GalacticDeliveryRace
                         Console.WriteLine("Select trip id");
                         tripId = SelectTripForUser(true);
                         if (tripId == -1)
+                        {
+                            Console.WriteLine("Error: bad trip id selected. Try again.");
                             return;
-
+                        }
                         if (_trips.CancelTrip(tripId))
                             PrintResult($"Trip sucessfully canceled", ConsoleColor.Green);
                         else
@@ -162,7 +167,12 @@ namespace GalacticDeliveryRace
                         Console.WriteLine("Select trip id");
                         tripId = SelectTripForUser(true);
                         if (tripId == -1)
+                        {
+                            Console.WriteLine("Error: bad trip id selected. Try again.");
                             return;
+                        }
+
+                       // _trips.
 
 
                         break;
@@ -171,8 +181,10 @@ namespace GalacticDeliveryRace
                         Console.WriteLine("Select trip id");
                         tripId = SelectTripForUser(true);
                         if (tripId == -1)
+                        {
+                            Console.WriteLine("Error: bad trip id selected. Try again.");
                             return;
-
+                        }
                         var trip = _trips.RemoveTrip(tripId);
                         if (trip != null)
                             PrintResult($"Trip id {tripId} sucessfully removed", ConsoleColor.Green);
@@ -399,7 +411,7 @@ namespace GalacticDeliveryRace
                         type = SelectFromVehicleTypes();
                         if (type == null)
                         {
-                            Console.WriteLine("Error: bad type selected. Try again.");
+                            Console.WriteLine("Error: bad type id selected. Try again.");
                             return;
                         }
                         if (_vehicles.UpdateVehicle(new Vehicle(id, type)))
