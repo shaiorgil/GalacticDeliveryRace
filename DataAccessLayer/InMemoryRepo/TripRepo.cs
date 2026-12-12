@@ -29,7 +29,8 @@ namespace GalacticDeliveryRace.DataAccessLayer.InMemoryRepo
 
         public void MarkNotActive(long tripId)
         {
-            _fleet.Trips[tripId].IsActive = false;
+            if (_fleet.Trips.TryGetValue(tripId, out var trip))
+                trip.IsActive = false;
         }
 
         public IEnumerable<Trip> GetAllTrips()
@@ -43,9 +44,10 @@ namespace GalacticDeliveryRace.DataAccessLayer.InMemoryRepo
             return trip;
         }
 
-        public Trip? Remove(long id)
+        public Trip? RemoveTrip(long id)
         {
-            throw new NotImplementedException(); //tryremove
+            _fleet.Trips.Remove(id, out var trip);
+            return trip;
         }
     }
 }

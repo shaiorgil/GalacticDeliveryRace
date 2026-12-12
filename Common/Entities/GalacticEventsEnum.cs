@@ -4,7 +4,7 @@
     {
         AsteroidField,
         CosmicStorm,
-        EmergencyManintenance,
+        EmergencyMaintenance,
         NewZealandCrewBreak,
         Unexpected,
         ErrorOccured,

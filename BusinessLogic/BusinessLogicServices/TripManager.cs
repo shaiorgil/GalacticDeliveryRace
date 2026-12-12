@@ -8,7 +8,7 @@ namespace BusinessLogic.BusinessLogicServices
     {
         private readonly ITripRepo _tripRepo;
         private readonly IRouteRepo _routesRepo;
-        private  const int _durationToNextDestSec = 7; // this can be injected or from config. In reality - it comes from the vehicle, not from manager.
+        private const int _durationToNextDestSec = 7; // this can be injected or from config. In reality - it comes from the vehicle, not from manager.
         private readonly ConcurrentDictionary<long, (Task, CancellationTokenSource)> _activeTrips = new ConcurrentDictionary<long, (Task, CancellationTokenSource)>();
         public TripManager(ITripRepo tripRepo, IRouteRepo routesRepo)
         {
@@ -32,8 +32,7 @@ namespace BusinessLogic.BusinessLogicServices
 
             task.ContinueWith(_ =>
             {
-                if (!_activeTrips.TryRemove(trip.TripId, out var tuple))
-                    throw new Exception($"Trip id {trip.TripId} already removed");
+                _activeTrips.TryRemove(trip.TripId, out var tuple);
 
                 _tripRepo.MarkNotActive(trip.TripId);
                 tuple.Item2.Dispose();

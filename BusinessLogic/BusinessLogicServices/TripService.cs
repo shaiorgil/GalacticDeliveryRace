@@ -22,8 +22,9 @@ namespace BusinessLogic.BusinessLogicServices
             _vehicleRepo = vehicleRepo;
         }
 
-        public bool StartATrip(Trip trip)
+        public bool StartATrip(long routeId, long driverId, long vehicleId)
         {
+            var trip = new Trip(routeId, driverId, vehicleId);
             if (_tripRepo.AddTrip(trip))
             {
                 _tripManager.StartTrip(trip);
@@ -59,19 +60,29 @@ namespace BusinessLogic.BusinessLogicServices
         //    var route = _routeRepo.GetRouteById(trip.RouteId);
         //    return new TripExpandedDetailsDto(tripId, route?.Origin ?? "Origin not found", route?.Destination ?? "Destination not found", 
         //        driver?.Name ?? "Driver not found" , trip.VehicleId, vehicle?.Type.TypeName ?? "Vehicle not found");      
-
+        //
+        //                tripsInfo.Add(new TripExpandedDetailsDto(trip.TripId, trip.IsActive, route?.Origin ?? "Origin not found", route?.Destination ?? "Destination not found", 
+        //route?.Checkpoints.Count() ?? 0, driver?.Name ?? "Driver not found", trip.VehicleId, vehicle?.Type.TypeName ?? "Vehicle not found"));
         //}
 
-        public Trip? Remove(long id)
+        public Trip? RemoveTrip(long id)
         {
-            throw new NotImplementedException();
+            if (!_tripManager.CancelTrip(id))
+                return null;
+
+            var trip = _tripRepo.RemoveTrip(id);
+            if (trip == null)
+                LogHelper.Log($"Failed to remove trip with id {id}. Trip doesn't exist");
+
+            return trip;
         }
 
-        public bool AddTripEvent(long tripId, TripEvent e)
+        public bool AddTripEvent(long tripId, string description, DateTime timeUtc, GalacticEventsEnum ge)
         {
+            var te = new TripEvent(description, timeUtc, ge);
             var trip = _tripRepo.GetTripInfoById(tripId);
             if (trip != null && !trip.IsActive)
-                return _tripRepo.AddTripEvent(tripId, e);
+                return _tripRepo.AddTripEvent(tripId, te);
 
             return false;
         }
