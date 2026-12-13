@@ -413,7 +413,7 @@ namespace GalacticDeliveryRace
                             Console.WriteLine("Error: bad type selected. Try again.");
                             return;
                         }
-                        Console.WriteLine("Vehicle id to add?");
+                        Console.WriteLine("Provide vehicle id?");
                         long id = GetLongFromUser();
 
                         _vehicles.AddVehicle(id, type.TypeName);
@@ -471,7 +471,7 @@ namespace GalacticDeliveryRace
             for (var i = 0; i < types.Count(); i++)
                 Console.WriteLine($"\t({i}) {types[i].TypeName}");
             int typeSelection = GetIntFromUser();
-            if (typeSelection < 0 || typeSelection > types.Count())
+            if (typeSelection < 0 || typeSelection >= types.Count())
                 return null;
             return types[typeSelection];
         }
@@ -501,6 +501,7 @@ namespace GalacticDeliveryRace
                         break;
                     case 2:
                         Console.WriteLine("Driver Id to update?");
+                        PrintAllDrivers();
                         id = GetLongFromUser();
                         Console.WriteLine("New driver Name?");
                         name = GetStringFromUser();
@@ -511,15 +512,14 @@ namespace GalacticDeliveryRace
                         break;
                     case 3:
                         Console.WriteLine("Driver Id to remove?");
+                        PrintAllDrivers();
                         id = GetLongFromUser();
                         var driver = _drivers.Remove(id);
                         if (driver != null)
                             PrintResult($"Driver name {driver.Name}, id {driver.DriverId} sucessfully removed", ConsoleColor.Green);
                         break;
                     case 4:
-                        var drivers = _drivers.GetAllDrivers();
-                        foreach (var d in drivers)
-                            Console.WriteLine($"\tId: {d.DriverId}, Driver Name: {d.Name} ");
+                        PrintAllDrivers();
                         break;
                     case 0:
                         return;
@@ -537,6 +537,14 @@ namespace GalacticDeliveryRace
                 Console.WriteLine("\n\nHit Enter to proceed to main menu");
                 Console.ReadLine();
             }
+        }
+
+        private void PrintAllDrivers()
+        {
+            var drivers = _drivers.GetAllDrivers();
+            Console.WriteLine("Drivers:");
+            foreach (var d in drivers)
+                Console.WriteLine($"\tId: {d.DriverId}, Driver Name: {d.Name} ");
         }
 
         private static void PrintResult(string text, ConsoleColor color)
