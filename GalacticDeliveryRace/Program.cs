@@ -25,7 +25,7 @@ namespace GalacticDeliveryRace
                 services.AddSingleton<IRouteService, RouteService>();
                 services.AddSingleton<IVehicleService, VehicleService>();
                 services.AddSingleton<IDriverService, DriverService>();
-                services.AddSingleton<ITripManager,TripManager>();
+                services.AddSingleton<ITripManager>(sp => new TripManager(sp.GetRequiredService<ITripRepo>(), TimeProvider.System, TimeSpan.FromSeconds(7)));
                 services.AddSingleton<OperatorMenus>();
 
                 using var provider = services.BuildServiceProvider();
