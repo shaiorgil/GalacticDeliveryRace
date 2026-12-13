@@ -141,7 +141,7 @@ namespace GalacticDeliveryRace
                         }
 
                         if (_trips.AddTripEvent(tripId, description, DateTime.UtcNow, (GalacticEventsEnum)userSelection))
-                            PrintResult($"Event sucessfully added", ConsoleColor.Green);
+                            PrintResult($"Event successfully added", ConsoleColor.Green);
                         else
                             PrintResult($"Failed to add event", ConsoleColor.Red);
                         break;
@@ -155,7 +155,7 @@ namespace GalacticDeliveryRace
                             return;
                         }
                         if (_trips.CancelTrip(tripId))
-                            PrintResult($"Trip sucessfully canceled", ConsoleColor.Green);
+                            PrintResult($"Trip successfully canceled", ConsoleColor.Green);
                         else
                             PrintResult($"Failed to cancel trip", ConsoleColor.Red);
                         break;
@@ -198,7 +198,7 @@ namespace GalacticDeliveryRace
                         }
                         var trip = _trips.RemoveTrip(tripId);
                         if (trip != null)
-                            PrintResult($"Trip id {tripId} sucessfully removed", ConsoleColor.Green);
+                            PrintResult($"Trip id {tripId} successfully removed", ConsoleColor.Green);
                         else
                             PrintResult($"Failed to remove trip, id doesn't exist. Make sure the trip had already been added, and validate id details", ConsoleColor.Red);
                         break;
@@ -263,7 +263,7 @@ namespace GalacticDeliveryRace
                         route = FillRouteDataFromUser(route);
 
                         if (_routes.UpdateRoute(route))
-                            PrintResult($"Route {route.Id}, updated sucessfully", ConsoleColor.Green);
+                            PrintResult($"Route {route.Id}, updated successfully", ConsoleColor.Green);
                         else
                             PrintResult($"Failed to update route with id {route.Id}. Make sure the route had already been added, and validate id details", ConsoleColor.Red);
                         break;
@@ -275,7 +275,7 @@ namespace GalacticDeliveryRace
                             return;
                         route = _routes.RemoveRoute(route.Id);
                         if (route != null)
-                            PrintResult($"Route {route.Name} id {route.Id} sucessfully removed", ConsoleColor.Green);
+                            PrintResult($"Route {route.Name} id {route.Id} successfully removed", ConsoleColor.Green);
                         break;
 
                     case 4:
@@ -417,7 +417,7 @@ namespace GalacticDeliveryRace
                         long id = GetLongFromUser();
 
                         _vehicles.AddVehicle(id, type.TypeName);
-                        PrintResult($"Vehicle type {type.TypeName}, id {id} added sucessfully", ConsoleColor.Green);
+                        PrintResult($"Vehicle type {type.TypeName}, id {id} added successfully", ConsoleColor.Green);
                         break;
                     case 2:
                         Console.WriteLine("Vehicle Id to update?");
@@ -430,7 +430,7 @@ namespace GalacticDeliveryRace
                             return;
                         }
                         if (_vehicles.UpdateVehicle(id, type.TypeName))
-                            PrintResult($"Vehicle {id}, updated sucessfully", ConsoleColor.Green);
+                            PrintResult($"Vehicle {id}, updated successfully", ConsoleColor.Green);
                         else
                             PrintResult($"Failed to update vehicle with id {id}. Make sure the vehicle had already been added, and validate id details", ConsoleColor.Red);
                         break;
@@ -438,7 +438,7 @@ namespace GalacticDeliveryRace
                         Console.WriteLine("Vehicle Id to remove?");
                         id = GetLongFromUser();
                         if (_vehicles.RemoveVehicle(id))
-                            PrintResult($"Vehicle id {id} sucessfully removed", ConsoleColor.Green);
+                            PrintResult($"Vehicle id {id} successfully removed", ConsoleColor.Green);
                         else
                             PrintResult($"Failed to remove vehicle with id {id}, id doesn't exist. Make sure the vehicle had already been added, and validate id details", ConsoleColor.Red);
                         break;
@@ -497,7 +497,7 @@ namespace GalacticDeliveryRace
                         Console.WriteLine("Driver Id?");
                         long id = GetLongFromUser();
                         _drivers.Add(id, name);
-                        PrintResult($"Driver name {name}, id {id} added sucessfully", ConsoleColor.Green);
+                        PrintResult($"Driver name {name}, id {id} added successfully", ConsoleColor.Green);
                         break;
                     case 2:
                         Console.WriteLine("Driver Id to update?");
@@ -506,7 +506,7 @@ namespace GalacticDeliveryRace
                         Console.WriteLine("New driver Name?");
                         name = GetStringFromUser();
                         if (_drivers.Update(id, name))
-                            PrintResult($"Driver name {name}, id {id} updated sucessfully", ConsoleColor.Green);
+                            PrintResult($"Driver name {name}, id {id} updated successfully", ConsoleColor.Green);
                         else
                             PrintResult($"Failed to update driver with id {id}. Make sure the driver had already been added, and validate id details", ConsoleColor.Red);
                         break;
@@ -516,7 +516,7 @@ namespace GalacticDeliveryRace
                         id = GetLongFromUser();
                         var driver = _drivers.Remove(id);
                         if (driver != null)
-                            PrintResult($"Driver name {driver.Name}, id {driver.DriverId} sucessfully removed", ConsoleColor.Green);
+                            PrintResult($"Driver name {driver.Name}, id {driver.DriverId} successfully removed", ConsoleColor.Green);
                         break;
                     case 4:
                         PrintAllDrivers();

@@ -34,7 +34,7 @@ namespace GalacticDeliveryRace
 
             catch (Exception ex)
             {
-                Console.WriteLine($"Caught excption and exiting. Details: {ex.Message}");
+                Console.WriteLine($"Caught exception and exiting. Details: {ex.Message}");
             }
         }
     }
