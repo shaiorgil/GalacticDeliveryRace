@@ -185,6 +185,5 @@ namespace BusinessLogicFixture.BusinessLogicServices
             var exRes = Assert.Throws<Exception>(() => _routeService.RemoveRoute(1));
             Assert.Contains("Route is used in active trip(s) id", exRes.Message);
         }
-
     }
 }

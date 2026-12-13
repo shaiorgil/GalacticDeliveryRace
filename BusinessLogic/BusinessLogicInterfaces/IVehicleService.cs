@@ -5,8 +5,8 @@ namespace BusinessLogic.BusinessLogicInterfaces
     {
         IEnumerable<VehicleType> GetAllVehicleTypes();
         IEnumerable<Vehicle> GetAllVehicles();
-        bool AddVehicle(Vehicle vehicle);
-        bool UpdateVehicle(Vehicle vehicle);
+        void AddVehicle(long id, string vehicleType);
+        bool UpdateVehicle(long id, string vehicleType);
         bool RemoveVehicle(long id);
     }
 }

@@ -416,10 +416,8 @@ namespace GalacticDeliveryRace
                         Console.WriteLine("Vehicle id to add?");
                         long id = GetLongFromUser();
 
-                        if (_vehicles.AddVehicle(new Vehicle(id, type)))
-                            PrintResult($"Vehicle type {type.TypeName}, id {id} added sucessfully", ConsoleColor.Green);
-                        else
-                            PrintResult("Failed to add vehicle, this id already exists", ConsoleColor.Red);
+                        _vehicles.AddVehicle(id, type.TypeName);
+                        PrintResult($"Vehicle type {type.TypeName}, id {id} added sucessfully", ConsoleColor.Green);
                         break;
                     case 2:
                         Console.WriteLine("Vehicle Id to update?");
@@ -431,7 +429,7 @@ namespace GalacticDeliveryRace
                             Console.WriteLine("Error: bad type id selected. Try again.");
                             return;
                         }
-                        if (_vehicles.UpdateVehicle(new Vehicle(id, type)))
+                        if (_vehicles.UpdateVehicle(id, type.TypeName))
                             PrintResult($"Vehicle {id}, updated sucessfully", ConsoleColor.Green);
                         else
                             PrintResult($"Failed to update vehicle with id {id}. Make sure the vehicle had already been added, and validate id details", ConsoleColor.Red);

@@ -37,7 +37,7 @@ namespace BusinessLogicFixture.BusinessLogicServices
         [Fact]
         public void AddBadIdFailureExpected()
         {
-            _driverRepo.AddDriver(Arg.Any<Driver>()).Returns(false);
+            _driverRepo.AddDriver(Arg.Any<Driver>()).Returns(true);
 
             var exRes = Assert.Throws<ArgumentException>(() => _driverService.Add(-1, "shai"));
             Assert.Contains("not valid", exRes.Message);
