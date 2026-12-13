@@ -10,9 +10,6 @@ namespace BusinessLogicFixture.BusinessLogicServices
 {
     public class RouteServiceFixture
     {
-
-        //Route? RemoveRoute(long id);
-
         private readonly IRouteService _routeService;
         private readonly IRouteRepo _routeRepo = Substitute.For<IRouteRepo>();
         private readonly ITripService _tripService = Substitute.For<ITripService>();

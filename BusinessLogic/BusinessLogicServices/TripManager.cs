@@ -1,14 +1,15 @@
-﻿using Common.Entities;
+﻿using BusinessLogic.BusinessLogicInterfaces;
+using Common.Entities;
 using GalacticDeliveryRace.DataAccessLayer.RepoInterfaces;
 using System.Collections.Concurrent;
 
 namespace BusinessLogic.BusinessLogicServices
 {
-    public class TripManager
+    public class TripManager : ITripManager
     {
         private readonly ITripRepo _tripRepo;
         private readonly IRouteRepo _routesRepo;
-        private const int _durationToNextDestSec = 7; // this can be injected or from config. In reality - it comes from the vehicle, not from manager.
+        private const int _durationToNextDestSec = 7; // 7 seconds. this can be injected or from config. In reality - it comes from the vehicle, not from manager.
         private readonly ConcurrentDictionary<long, (Task, CancellationTokenSource)> _activeTrips = new ConcurrentDictionary<long, (Task, CancellationTokenSource)>();
         public TripManager(ITripRepo tripRepo, IRouteRepo routesRepo)
         {
